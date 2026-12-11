@@ -60,18 +60,70 @@ export default function App() {
           </p>
         </section>
 
-        <section className="panel" aria-label="Dlaczego marketing jest nudny">
+        <section className="panel" aria-label="Kampania, która wygrała wszystko">
           <p className="panel__eyebrow">02</p>
-          <h2>Nuda nie jest przypadkiem</h2>
+          <h2>Kampania, która wygrała wszystko</h2>
           <p>
-            Marketing jest nudny, bo ktoś podjął decyzję, że nie warto ryzykować.
-            Zwykle ten ktoś siedzi wyżej i nazywa się „budżet". Nuda nie rodzi się
-            z braku pomysłów. Rodzi się z lęku, że pomysł przeszkodzi w czymś
-            innym.
+            Rok 2019. Brief na dwanaście stron. Cel z pierwszej linijki:
+            „wyróżnić się na tle konkurencji". Wszyscy zgodziliśmy się, że to
+            najważniejszy brief roku. Nikt nie zapytał, dlaczego.
           </p>
           <p>
-            Najgorsze zdanie w tej branży brzmi: „to jest bezpieczne". Bo znaczy
-            dokładnie: nikt tego nie zapamięta.
+            Wynik był taki: billboard z uśmiechniętą kobietą, produktem w dłoni
+            i błękitnym tłem. Hasło rymowało się z nazwą marki, co prawnicy i tak
+            musieli sprawdzić przez trzy tygodnie.
+          </p>
+          <p>
+            Sześć tygodni pracy, dwa tysiące na prawnika, trzydzieści spotkań.
+            Najczęstsze zdanie na tych spotkaniach: „no, to nam się ładnie układa".
+          </p>
+          <p>
+            Kampania zdobyła nagrodę branżową. Dwa razy. W jury siedział dyrektor
+            kreatywny agencji, która ją zrobiła — ale to wiedzieli tylko ci,
+            którzy czytali skład jury do końca. Nikt nie czyta do końca.
+          </p>
+          <p>
+            Rok później konkurencja zrobiła to samo. Ten sam układ, inne zdjęcie.
+            Czerwone tło zamiast błękitnego, bo był nowy klient i nowy brief, ale
+            ten sam zestaw stocków. Zgarnęła nagrodę w tym samym konkursie.
+          </p>
+          <p>
+            Przez dwa lata branża klaskała temu samemu plakatowi, nazywając go
+            odważnym wyborem koloru.
+          </p>
+
+          <p className="panel__zwrot">A teraz to, czego nie było w briefie.</p>
+
+          <p>
+            W 2022 usiadłem z człowiekiem, który tę kampanię zgłaszał na konkurs.
+            Spytałem, co było w niej wyjątkowego.
+          </p>
+          <p>
+            Popatrzył na mnie, jakby pytał o punkt, który wypadł z prezentacji.
+          </p>
+          <p className="panel__cytat">
+            — Że nikt nie zapytał, po co to robimy — powiedział. — Nie czytali.
+            Klikali „zatwierdź" i szli na obiad.
+          </p>
+          <p>
+            Okazało się, że hasło od początku było zapożyczone. Jeden
+            z copywriterów usłyszał je w reklamie na lotnisku w Oslo i wpisał do
+            dokumentu jako „inspirację". Nikt nie sprawdził, czy lotnisko w Oslo
+            to poziom „inspiracji", czy raczej dowód w sprawie.
+          </p>
+          <p>
+            Agencja zdążyła sprzedać tę samą kampanię dwóm klientom w dwóch
+            krajach. Obaj byli zachwyceni. Obaj dostali nagrodę.
+          </p>
+          <p>
+            Zapytałem go wtedy, czy to go wkurza.
+          </p>
+          <p className="panel__cytat">
+            — Kiedyś tak — powiedział. — Teraz patrzę na półkę. Mam siedem nagród
+            za jedną kampanię.
+          </p>
+          <p>
+            Ta kampania przestała istnieć w 2021. Półka nie.
           </p>
         </section>
 

@@ -299,6 +299,27 @@ main {
   font-weight: 500;
 }
 
+/* ---- Elementy opowieści (sekcja z historią) ---- */
+
+/* Zwrot akcji — drobny, ale wyraźny przerywnik. Nie krzyczy. */
+.panel__zwrot {
+  margin-top: 1.4rem;
+  font-size: 0.95rem !important;
+  letter-spacing: 0.02em;
+  color: var(--orange) !important;
+  font-style: italic;
+}
+
+/* Wypowiedź bohatera — cytat bez cudzysłowów, oddzielony linią. */
+.panel__cytat {
+  margin-left: -0.25rem;
+  padding-left: 1.25rem;
+  border-left: 2px solid rgba(255, 138, 61, 0.55);
+  color: var(--text) !important;
+  font-style: italic;
+  line-height: 1.6 !important;
+}
+
 /* ---- CTA — końcówka historii: cisza, nie sprzedaż ---- */
 .cta {
   position: relative;
