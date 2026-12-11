@@ -3,6 +3,7 @@ import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 import type { Banner } from './bannery'
 import { rysujBanner } from './rysujBanner'
+import { Konstrukcja } from './Konstrukcja'
 
 /**
  * Billboard — trzyciemny obiekt w przestrzeni.
@@ -153,21 +154,9 @@ export function Billboard({
         />
       </mesh>
 
-      {/* Rama */}
-      <mesh position={[0, 0, -0.05]}>
-        <boxGeometry args={[2.6 * skala, 1.66 * skala, 0.12]} />
-        <meshStandardMaterial color="#1a1622" roughness={1} metalness={0} />
-      </mesh>
-
-      {/* Nogi */}
-      <mesh position={[-0.8 * skala, -1.5 * skala, -0.05]}>
-        <cylinderGeometry args={[0.035 * skala, 0.045 * skala, 1.5 * skala, 6]} />
-        <meshStandardMaterial color="#15121c" roughness={1} />
-      </mesh>
-      <mesh position={[0.8 * skala, -1.5 * skala, -0.05]}>
-        <cylinderGeometry args={[0.035 * skala, 0.045 * skala, 1.5 * skala, 6]} />
-        <meshStandardMaterial color="#15121c" roughness={1} />
-      </mesh>
+      {/* Konstrukcja: stalowa rama, kratownica, nogi, betonowe podstawy.
+          To ona sprawia, że billboard stoi PRZY DRODZE, a nie lewituje. */}
+      {!wylom && <Konstrukcja szer={2.5 * skala} wys={1.56 * skala} skala={skala} />}
     </group>
   )
 }

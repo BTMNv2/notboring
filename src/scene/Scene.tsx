@@ -3,6 +3,8 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import { Billboard } from './Billboard'
 import { bannerDla } from './bannery'
+import { Niebo } from './Niebo'
+import { Grunt } from './Grunt'
 
 /**
  * Scena: miasto identycznych reklam.
@@ -146,12 +148,14 @@ function Miasto({ postep }: { postep: number }) {
     )
     camera.lookAt(celWzorca)
 
-    // Mgła: sprawia, że odległe billboardy bledną w tło.
-    // W fazie 1 mgła jest gęsta (ciasno), w fazie 3 rozwiewa.
-    // Gęstość dobrana ostrożnie: 0.11 wycinało już tablice 10 m od kamery.
+    // Mgła: delikatna, w kolorze nieba, żeby spajać horyzont.
+    //
+    // BŁĄD, który tu był: ten blok nadpisywał gęstość co klatkę na 0.048
+    // (ponad 3x więcej niż w deklaracji fogExp2), więc cała scena tonęła
+    // w szarej mgle mimo ustawień w JSX. Teraz gęstość jest stała i mała —
+    // mgła lekko wygasza dalekiego planu, ale nie zasłania bannearów.
     if (mgla.current) {
-      const gest = 0.048 - p * 0.034
-      mgla.current.density = THREE.MathUtils.damp(mgla.current.density, gest, 2, delta)
+      mgla.current.density = THREE.MathUtils.damp(mgla.current.density, 0.008, 2, delta)
     }
   })
 
@@ -180,17 +184,32 @@ function Miasto({ postep }: { postep: number }) {
 
   return (
     <>
-      <fogExp2 ref={mgla} attach="fog" args={['#241a33', 0.048]} />
+      {/* Niebo fizyczne — błękit z zachodzącym słońcem. To ono sprawia,
+          że bannery wyglądają jak przy drodze, a nie w ciemnej próżni. */}
+      <Niebo />
 
-      <ambientLight intensity={0.85} color="#ffe0c0" />
-      <directionalLight position={[3, 6, 2]} intensity={1.5} color="#ffc07a" />
-      <directionalLight position={[-4, 2, -8]} intensity={0.95} color="#a98ae8" />
+      {/* Mgła DALEVOKO w kolorze nieba, nie fioletowa — spaja horyzont. */}
+      <fogExp2 ref={mgla} attach="fog" args={['#c9b8b0', 0.014]} />
 
-      {/* Podłoga — daje poczucie ziemi. Bez niej billboardy wiszą w próżni. */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.05, -30]}>
-        <planeGeometry args={[60, 90]} />
-        <meshStandardMaterial color="#231a30" roughness={0.9} metalness={0.12} />
-      </mesh>
+      {/* Słońce: nisko nad horyzontem, ciepłe, rzuca cienie */}
+      <ambientLight intensity={1.05} color="#f0e8e0" />
+      <directionalLight
+        position={[14, 5, -8]}
+        intensity={3.2}
+        color="#fff0d8"
+        castShadow
+        shadow-mapSize-width={1024}
+        shadow-mapSize-height={1024}
+        shadow-camera-left={-30}
+        shadow-camera-right={30}
+        shadow-camera-top={30}
+        shadow-camera-bottom={-30}
+      />
+      {/* Kontra: chłodny błękit z góry — daje naturalne cienie */}
+      <directionalLight position={[-6, 10, 6]} intensity={0.55} color="#a8c8ff" />
+
+      {/* Ziemia: trawa, asfalt, pasy. Bez niej billboardy wiszą w próżni. */}
+      <Grunt dlugosc={120} />
 
       {billboardy.map((b, i) => (
         <Billboard key={i} {...b} kursor={kursor} wygasanie={wygasanie} />
