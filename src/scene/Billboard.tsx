@@ -1,117 +1,120 @@
 import { useRef, useMemo } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
+import type { Banner } from './bannery'
+import { rysujBanner } from './rysujBanner'
 
 /**
- * Billboard — trzyciemny obiekt, który stoi w przestrzeni.
+ * Billboard — trzyciemny obiekt w przestrzeni.
  *
- * Tworzy teksturę z napisem na czerwonej tablicy (CanvasTexture),
- * więc nie musimy niczej ładować z zewnątrz. Napis jest czytelny z bliska,
- * a z oddali zamienia się w czerwoną plamę — dokładnie jak w prawdziwym mieście.
+ * Tekstura to PRAWDZIWA reklama (rysowana proceduralnie w rysujBanner):
+ * logo firmy, wielka oferta, detal. Z bliska czyta się jak banner w mieście,
+ * z oddali zamienia się w kolorową plamę — dokładnie jak w realu.
+ *
+ * Animacje (każdy banner ma swoją):
+ *  - puls:   delikatne rozjaśnianie, jak podświetlenie LED
+ *  - błysk:  szybki refleks światła przechodzący po tablicy
+ *  - przesuw: napis przesuwa się powoli, jak pasek informacyjny
  */
-
-function utworzTeksture(napis: string, tlo: string) {
-  const canvas = document.createElement('canvas')
-  canvas.width = 512
-  canvas.height = 320
-  const ctx = canvas.getContext('2d')!
-
-  // Tło tablicy
-  ctx.fillStyle = tlo
-  ctx.fillRect(0, 0, 512, 320)
-
-  // Rampa — dolna część ciemniejsza, górnarz jaśniejsza (efekt fakturowania)
-  const grad = ctx.createLinearGradient(0, 0, 0, 320)
-  grad.addColorStop(0, 'rgba(255,255,255,0.10)')
-  grad.addColorStop(0.55, 'rgba(0,0,0,0.0)')
-  grad.addColorStop(1, 'rgba(0,0,0,0.25)')
-  ctx.fillStyle = grad
-  ctx.fillRect(0, 0, 512, 320)
-
-  // Cienka rama
-  ctx.strokeStyle = 'rgba(255,255,255,0.22)'
-  ctx.lineWidth = 6
-  ctx.strokeRect(10, 10, 492, 300)
-
-  // Napis — rozciągni się tak, żeby zająć całą tablicę
-  ctx.fillStyle = '#ffffff'
-  ctx.textAlign = 'center'
-  ctx.textBaseline = 'middle'
-
-  let rozmiar = 92
-  ctx.font = `700 ${rozmiar}px system-ui, -apple-system, sans-serif`
-  let szer = ctx.measureText(napis).width
-  // Jeśli nie mieści się,1 zmniejszam
-  while (szer > 440 && rozmiar > 30) {
-    rozmiar -= 4
-    ctx.font = `700 ${rozmiar}px system-ui, -apple-system, sans-serif`
-    szer = ctx.measureText(napis).width
-  }
-  ctx.fillText(napis, 256, 160)
-
-  const tex = new THREE.CanvasTexture(canvas)
-  tex.colorSpace = THREE.SRGBColorSpace
-  tex.anisotropy = 4
-  return tex
-}
 
 interface BillboardProps {
   pozycja: [number, number, number]
   obrot: number
-  napis: string
-  kolor: string
+  banner: Banner
   skala: number
-  /** Pozycja kursora w 3D (x, y) — do odsuwania. */
   kursor: React.MutableRefObject<THREE.Vector2>
-  /** Czy ten billboard jest "wyłomem" (pusty, stawia opór). */
   wylom?: boolean
-  /**
-   * 0..1 — jak bardzo ten billboard wygasa w danej chwili.
-   * W fazie wyłomu zwykłe reklamy gasną, zostawiając tylko pustą tablicę.
-   */
   wygasanie?: (pozycja: [number, number, number]) => number
+  /** Przesunięcie animacji — żeby sąsiednie bannery migały w innym rytmie. */
+  fazaAnimacji?: number
 }
 
-export function Billboard({ pozycja, obrot, napis, kolor, skala, kursor, wylom, wygasanie }: BillboardProps) {
+export function Billboard({
+  pozycja,
+  obrot,
+  banner,
+  skala,
+  kursor,
+  wylom,
+  wygasanie,
+  fazaAnimacji = 0,
+}: BillboardProps) {
   const grupa = useRef<THREE.Group>(null)
   const bazowa = useMemo(() => new THREE.Vector3(...pozycja), [pozycja])
 
-  const tekstura = useMemo(
-    () => utworzTeksture(wylom ? ' ' : napis, kolor),
-    [napis, kolor, wylom]
-  )
+  // Tekstura bannera — rysowana raz. Pusty wyłom ma własny, spokojny wygląd.
+  const tekstura = useMemo(() => {
+    if (wylom) {
+      const c = document.createElement('canvas')
+      c.width = 640
+      c.height = 400
+      const ctx = c.getContext('2d')!
+      ctx.fillStyle = '#2a2036'
+      ctx.fillRect(0, 0, 640, 400)
+      const g = ctx.createRadialGradient(320, 200, 10, 320, 200, 300)
+      g.addColorStop(0, 'rgba(255,190,130,0.30)')
+      g.addColorStop(1, 'rgba(0,0,0,0)')
+      ctx.fillStyle = g
+      ctx.fillRect(0, 0, 640, 400)
+      ctx.strokeStyle = 'rgba(255,180,120,0.5)'
+      ctx.lineWidth = 4
+      ctx.strokeRect(10, 10, 620, 380)
+      const tex = new THREE.CanvasTexture(c)
+      tex.colorSpace = THREE.SRGBColorSpace
+      return tex
+    }
+    const tex = new THREE.CanvasTexture(rysujBanner(banner))
+    tex.colorSpace = THREE.SRGBColorSpace
+    tex.anisotropy = 4
+    return tex
+  }, [banner, wylom])
 
-
-  useFrame((_state, delta) => {
+  useFrame((state, delta) => {
     const g = grupa.current
     if (!g) return
+    const t = state.clock.elapsedTime + fazaAnimacji
 
-    // Wygasanie zwykłych reklam — w miarę rozwoju historii gasną jedna po
-    // drugiej (kolejność według głębokości), zostawiając ciszę wokół wyłomu.
-    //
-    // WAŻNE: material ma domyślnie opacity = 1, ale przy oddaniu modelu do
-    // scenki z transparent: true startuje od zera. Dlatego NIE korzystamy
-    // ślepo z damp od początkowej wartości — pierwsze ustawienie jest twarde,
-    // a łagodne przejście dzieje się tylko przy zmianach w trakcie.
+    // --- Wygasanie zwykłych reklam (historia) ---
     if (!wylom && wygasanie) {
       const moc = Math.max(0, 1 - wygasanie(pozycja))
-      const warstwy: THREE.Mesh[] = []
       for (let i = 0; i < g.children.length; i++) {
         const el = g.children[i] as THREE.Mesh
-        if (el.material) warstwy.push(el)
-      }
-      for (const el of warstwy) {
-        const mat = el.material as THREE.MeshStandardMaterial
+        const mat = el.material as THREE.MeshStandardMaterial | undefined
         if (!mat) continue
-        // Dopiero przy pierwszym przejściu w tryb przezroczysty materiał
-        // zmienia tryb renderingu; wtedy ustawiamy wartość twardo.
         const swiezy = !mat.transparent
         mat.transparent = true
         mat.opacity = swiezy ? moc : THREE.MathUtils.damp(mat.opacity, moc, 3.4, delta)
       }
     }
 
-    // Billboardy odsuwają się od kursora, ale tylko te, które są blisko kamery.
+    // --- Animacje banneru ---
+    if (!wylom) {
+      const tablica = g.children[0] as THREE.Mesh | undefined
+      const mat = tablica?.material as THREE.MeshStandardMaterial | undefined
+      if (mat) {
+        const typ = banner.animacja
+        if (typ === 'puls') {
+          // Podświetlenie jak LED: wolnе, miarowe
+          mat.emissiveIntensity = 0.30 + Math.sin(t * 1.9) * 0.16
+        } else if (typ === 'błysk') {
+          // Refleks przechodzący: krótki, ostry, co kilka sekund
+          const cykl = (t * 0.45) % 1
+          const blysk = Math.max(0, Math.sin(cykl * Math.PI * 2) ** 6)
+          mat.emissiveIntensity = 0.22 + blysk * 0.55
+        } else if (typ === 'przesuw') {
+          // Pasek przewija się — tekstura przesuwa się w poziomie
+          if (mat.map) {
+            mat.map.offset.x = ((t * 0.05) % 1)
+            mat.map.wrapS = THREE.RepeatWrapping
+          }
+          mat.emissiveIntensity = 0.28
+        } else {
+          mat.emissiveIntensity = 0.22 + Math.sin(t * 1.1 + pozycja[0]) * 0.05
+        }
+      }
+    }
+
+    // --- Odsuwanie od kursora ---
     if (!wylom) {
       const dx = g.position.x - kursor.current.x
       const dy = g.position.y - kursor.current.y
@@ -121,7 +124,6 @@ export function Billboard({ pozycja, obrot, napis, kolor, skala, kursor, wylom, 
         const sila = (1 - odleglosc / zasieg) * 0.9
         g.position.x = THREE.MathUtils.damp(g.position.x, bazowa.x + (dx / odleglosc) * sila, 6, delta)
         g.position.y = THREE.MathUtils.damp(g.position.y, bazowa.y + (dy / odleglosc) * sila, 6, delta)
-        // Lekki przechył — jakby odbijało się na zawiasach
         g.rotation.z = THREE.MathUtils.damp(g.rotation.z, (dx / odleglosc) * sila * 0.18, 6, delta)
       } else {
         g.position.x = THREE.MathUtils.damp(g.position.x, bazowa.x, 3, delta)
@@ -129,45 +131,41 @@ export function Billboard({ pozycja, obrot, napis, kolor, skala, kursor, wylom, 
         g.position.z = THREE.MathUtils.damp(g.position.z, bazowa.z, 3, delta)
         g.rotation.z = THREE.MathUtils.damp(g.rotation.z, 0, 4, delta)
       }
+      // Drżenie od wiatru
+      g.rotation.y = obrot + Math.sin(t * 0.6) * 0.012
     } else {
-      // Wyłom stawia opór: nie rusza się, tylko delikatnie pulsuje
-      const puls = 1 + Math.sin(_state.clock.elapsedTime * 1.2) * 0.025
+      const puls = 1 + Math.sin(t * 1.2) * 0.025
       g.scale.setScalar(puls)
-    }
-
-    // Lekkie "drżenie" jak wiatr na billboardzie — sprawia, że nie są idealne
-    if (!wylom) {
-      g.rotation.y = obrot + Math.sin(_state.clock.elapsedTime * 0.6 + pozycja[0]) * 0.012
     }
   })
 
   return (
     <group ref={grupa} position={pozycja} rotation={[0, obrot, 0]}>
-      {/* Tablica */}
+      {/* Tablica z bannerem */}
       <mesh>
-        <boxGeometry args={[2.4 * skala, 1.5 * skala, 0.08]} />
+        <boxGeometry args={[2.5 * skala, 1.56 * skala, 0.08]} />
         <meshStandardMaterial
           map={tekstura}
-          roughness={0.85}
-          metalness={0.05}
-          emissive={wylom ? '#c9a97a' : kolor}
-          emissiveIntensity={wylom ? 0.9 : 0.25}
+          roughness={0.72}
+          metalness={0.06}
+          emissive={wylom ? '#3a3050' : banner.kolor}
+          emissiveIntensity={wylom ? 0.6 : 0.25}
         />
       </mesh>
 
-      {/* Rama — nadaje grubość i realność */}
+      {/* Rama */}
       <mesh position={[0, 0, -0.05]}>
-        <boxGeometry args={[2.5 * skala, 1.6 * skala, 0.12]} />
+        <boxGeometry args={[2.6 * skala, 1.66 * skala, 0.12]} />
         <meshStandardMaterial color="#1a1622" roughness={1} metalness={0} />
       </mesh>
 
-      {/* Nogi — billboard stoi, nie lewituje */}
-      <mesh position={[-0.7 * skala, -1.35 * skala, -0.05]}>
-        <cylinderGeometry args={[0.03 * skala, 0.04 * skala, 1.4 * skala, 6]} />
+      {/* Nogi */}
+      <mesh position={[-0.8 * skala, -1.5 * skala, -0.05]}>
+        <cylinderGeometry args={[0.035 * skala, 0.045 * skala, 1.5 * skala, 6]} />
         <meshStandardMaterial color="#15121c" roughness={1} />
       </mesh>
-      <mesh position={[0.7 * skala, -1.35 * skala, -0.05]}>
-        <cylinderGeometry args={[0.03 * skala, 0.04 * skala, 1.4 * skala, 6]} />
+      <mesh position={[0.8 * skala, -1.5 * skala, -0.05]}>
+        <cylinderGeometry args={[0.035 * skala, 0.045 * skala, 1.5 * skala, 6]} />
         <meshStandardMaterial color="#15121c" roughness={1} />
       </mesh>
     </group>

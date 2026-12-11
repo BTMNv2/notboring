@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8">
+<style>
+  body{margin:0;background:#faf7f2;color:#1a1620;font-family:system-ui,-apple-system,sans-serif;padding:38px;width:1180px}
+  h1{font-family:Georgia,serif;font-weight:400;font-size:27px;margin:0 0 5px}
+  p.sub{color:#6b6273;font-size:13.5px;margin:0 0 30px}
+  .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:30px}
+  .card{background:#fff;border-radius:12px;padding:15px;border:1px solid #e8e2d9}
+  .card b{display:block;font-size:13.5px;margin-bottom:3px}
+  .card small{color:#6b6273;font-size:11.5px;line-height:1.5}
+  .card .tag{display:inline-block;font-size:10px;background:#f0ebe3;color:#5a5266;padding:2px 7px;border-radius:20px;margin-top:7px}
+  h2{font-size:16px;margin:26px 0 12px}
+  table{width:100%;border-collapse:collapse;font-size:13px;background:#fff;border-radius:10px;overflow:hidden}
+  td,th{padding:10px 12px;text-align:left;border-bottom:1px solid #eee7dc}
+  th{background:#f3ede4;font-weight:600;font-size:12px;color:#5a5266}
+  .zle{color:#c0392b;font-weight:600}
+  .ok{color:#1e7a4a;font-weight:600}
+  .wniosek{background:#fff;border-left:4px solid #6b4e9b;padding:16px 20px;border-radius:0 10px 10px 0;margin-top:8px}
+  .wniosek li{margin:7px 0;font-size:13.5px;line-height:1.55}
+</style></head><body>
+<h1>Benchmark: 15 stron, które nie są szablonem</h1>
+<p class="sub">Co robią inaczej — i dlaczego moja strona wypadła z tego wzorca</p>
+
+<div class="grid">
+  <div class="card"><b>Rauno Meleks</b><small>Manifest w stopce: 7 czasowników. Strona krótka, ascetyczna, JASNA.</small><span class="tag">typografia</span></div>
+  <div class="card"><b>Ben Mingo</b><small>3 kolory: czerń, szarość, biel. Obraz mówi zamiast słów.</small><span class="tag">redukcja</span></div>
+  <div class="card"><b>Brittany Chiang</b><small>2 kolumny, ciemne navy z JASNYM akcentem. Skanowalność.</small><span class="tag">layout</span></div>
+  <div class="card"><b>Minh Pham</b><small>„Designer do zadań wyjątkowych". Humor + kompetencje.</small><span class="tag">ton</span></div>
+  <div class="card"><b>Tobias Ahlin</b><small>Projekty z otwartym kodem robią za dowód. 9,7 KB HTML.</small><span class="tag">dowód</span></div>
+  <div class="card"><b>Anton &amp; Irene</b><small>Wielka typografia, ruch sterowany AKCJĄ użytkownika.</small><span class="tag">typografia</span></div>
+</div>
+
+<h2>Gdzie moja strona wypadła z benchmarku</h2>
+<table>
+  <tr><th>Wniosek z benchmarku</th><th>Co zbudowałem</th><th>Ocena</th></tr>
+  <tr><td>„Manifest tekstowy nie potrzebuje WebGL"</td><td>Pełnoekranowa scena 3D na całej stronie</td><td class="zle">odwrotnie</td></tr>
+  <tr><td>„3D jako oprawa, nie centrum"</td><td>3D jest tłem całej strony</td><td class="zle">odwrotnie</td></tr>
+  <tr><td>„Akcent w maks. 5 miejscach"</td><td>Pomarańcz tylko na tytule, numerach, przycisku</td><td class="ok">zgodnie</td></tr>
+  <tr><td>„Ciemne tło + JASNY akcent"</td><td>Ciemno-ciemno-ciemno, tło jasność 0,006</td><td class="zle">za ciemno</td></tr>
+  <tr><td>„Treść jest płaciała, efektowość w jednym miejscu"</td><td>Efektowność wszędzie, tekst walczy o miejsce</td><td class="zle">odwrotnie</td></tr>
+  <tr><td>„Pokaż osobowość: detale, humor, samokrytyka"</td><td>Powaga manifestu bez detal</td><td class="zle">brak</td></tr>
+</table>
+
+<div class="wniosek">
+  <b>Co trzeba zmienić</b>
+  <ul>
+    <li><b>Rozjaśnić</b> — z czerni na ciepły, ciemny fiolet. Więcej światła w scenie.</li>
+    <li><b>3D tylko w jednym miejscu</b> — hero. Reszta: czysty, czytelny tekst.</li>
+    <li><b>Kontrast akcentu</b> — mocniejszy pomarańcz, więcej koloru.</li>
+    <li><b>Osobowość</b> — bez tego każda strona jest nudna, niezależnie od kolorów.</li>
+  </ul>
+</div>
+</body></html>

@@ -2,7 +2,7 @@ import { useMemo, useRef, useEffect } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import { Billboard } from './Billboard'
-import { NAPISY, KOLORY_TABLIC } from './napisy'
+import { bannerDla } from './bannery'
 
 /**
  * Scena: miasto identycznych reklam.
@@ -48,9 +48,9 @@ function Miasto({ postep }: { postep: number }) {
     const lista: Array<{
       pozycja: [number, number, number]
       obrot: number
-      napis: string
-      kolor: string
+      banner: ReturnType<typeof bannerDla>
       skala: number
+      fazaAnimacji: number
     }> = []
 
     // Korytarz: od z=+2 (za plecami) do z=-40 (mgła). Co ~2.6 m para tablic.
@@ -59,19 +59,19 @@ function Miasto({ postep }: { postep: number }) {
 
       // Ściana lewa — bliżej środka, więc widać ją spod oka
       lista.push({
-        pozycja: [-2.5 - los() * 0.9, -0.3 + (los() - 0.5) * 1.4, z + (los() - 0.5) * 0.8],
+        pozycja: [-3.6 - los() * 0.9, -0.3 + (los() - 0.5) * 1.4, z + (los() - 0.5) * 0.8],
         obrot: 0.62 + los() * 0.18,
-        napis: NAPISY[i % NAPISY.length],
-        kolor: KOLORY_TABLIC[i % KOLORY_TABLIC.length],
+        banner: bannerDla(i * 2),
         skala: 0.8 + los() * 0.45,
+        fazaAnimacji: i * 1.7,
       })
       // Ściana prawa
       lista.push({
-        pozycja: [2.5 + los() * 0.9, -0.3 + (los() - 0.5) * 1.4, z + (los() - 0.5) * 0.8],
+        pozycja: [3.6 + los() * 0.9, -0.3 + (los() - 0.5) * 1.4, z + (los() - 0.5) * 0.8],
         obrot: -0.62 - los() * 0.18,
-        napis: NAPISY[(i + 7) % NAPISY.length],
-        kolor: KOLORY_TABLIC[(i + 2) % KOLORY_TABLIC.length],
+        banner: bannerDla(i * 2 + 9),
         skala: 0.8 + los() * 0.45,
+        fazaAnimacji: i * 1.7 + 2.3,
       })
     }
 
@@ -82,9 +82,9 @@ function Miasto({ postep }: { postep: number }) {
       lista.push({
         pozycja: [(los() - 0.5) * 2.4, -0.4 + los() * 0.8, z],
         obrot: (los() - 0.5) * 0.7,
-        napis: NAPISY[(i + 15) % NAPISY.length],
-        kolor: KOLORY_TABLIC[(i + 4) % KOLORY_TABLIC.length],
+        banner: bannerDla(i * 3 + 5),
         skala: 0.85 + los() * 0.4,
+        fazaAnimacji: i * 2.9,
       })
     }
 
@@ -113,7 +113,7 @@ function Miasto({ postep }: { postep: number }) {
     if (p < 0.62) {
       // AKT I — TŁUM: idziesz przez korytarz reklam.
       const t = p / 0.62
-      z = 6 - t * 20
+      z = 9.5 - t * 23.5
       celZ = -30
       celY = 0.2
     } else if (p < 0.88) {
@@ -150,7 +150,7 @@ function Miasto({ postep }: { postep: number }) {
     // W fazie 1 mgła jest gęsta (ciasno), w fazie 3 rozwiewa.
     // Gęstość dobrana ostrożnie: 0.11 wycinało już tablice 10 m od kamery.
     if (mgla.current) {
-      const gest = 0.055 - p * 0.04
+      const gest = 0.048 - p * 0.034
       mgla.current.density = THREE.MathUtils.damp(mgla.current.density, gest, 2, delta)
     }
   })
@@ -180,16 +180,16 @@ function Miasto({ postep }: { postep: number }) {
 
   return (
     <>
-      <fogExp2 ref={mgla} attach="fog" args={['#120c1a', 0.055]} />
+      <fogExp2 ref={mgla} attach="fog" args={['#241a33', 0.048]} />
 
-      <ambientLight intensity={0.35} color="#ffd2a8" />
-      <directionalLight position={[3, 6, 2]} intensity={0.85} color="#ffb067" />
-      <directionalLight position={[-4, 2, -8]} intensity={0.4} color="#8a6bd0" />
+      <ambientLight intensity={0.85} color="#ffe0c0" />
+      <directionalLight position={[3, 6, 2]} intensity={1.5} color="#ffc07a" />
+      <directionalLight position={[-4, 2, -8]} intensity={0.95} color="#a98ae8" />
 
       {/* Podłoga — daje poczucie ziemi. Bez niej billboardy wiszą w próżni. */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.05, -30]}>
         <planeGeometry args={[60, 90]} />
-        <meshStandardMaterial color="#0e0a14" roughness={0.95} metalness={0.15} />
+        <meshStandardMaterial color="#231a30" roughness={0.9} metalness={0.12} />
       </mesh>
 
       {billboardy.map((b, i) => (
@@ -239,7 +239,7 @@ export function Scene({ postep }: { postep: number }) {
     >
       <Canvas
         dpr={[1, 1.6]}
-        camera={{ position: [0, 0.4, 6], fov: 62, near: 0.1, far: 140 }}
+        camera={{ position: [0, 0.55, 9.5], fov: 66, near: 0.1, far: 140 }}
         gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
         style={{ background: 'transparent' }}
       >

@@ -7,13 +7,13 @@
 
 :root {
   /* Tła */
-  --bg-deep: #14101f;
-  --bg-panel: #1e1830;
-  --bg-raised: #261e3a;
+  --bg-deep: #2a1f3d;      /* było #14101f (czerń) */
+  --bg-panel: #362a4d;
+  --bg-raised: #43325e;
 
   /* Fiolet */
-  --violet: #6b4e9b;
-  --violet-soft: #b49be0;
+  --violet: #8a68c4;
+  --violet-soft: #d2bcff;
   --violet-dim: #4a3a6b;
 
   /* Ciepłe akcenty */
@@ -23,8 +23,8 @@
 
   /* Tekst */
   --text: #f2ede6;
-  --text-dim: #a79fb8;
-  --text-faint: #6f6785;
+  --text-dim: #c4b9d6;
+  --text-faint: #9286a8;
 
   --line: rgba(242, 237, 230, 0.1);
 
@@ -152,7 +152,7 @@ html.lenis body {
   inset: -1rem -1.75rem;
   z-index: -1;
   border-radius: 1.25rem;
-  background: rgba(12, 9, 17, 0.74);
+  background: rgba(30, 20, 45, 0.78);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   pointer-events: none;
@@ -173,9 +173,9 @@ html.lenis body {
      a billboardy po bokach i pod spodem pozostały widoczne. */
   background: radial-gradient(
     ellipse 78% 64% at center,
-    rgba(9, 6, 13, 0.82) 0%,
-    rgba(9, 6, 13, 0.6) 52%,
-    rgba(9, 6, 13, 0) 100%
+    rgba(26, 17, 40, 0.84) 0%,
+    rgba(26, 17, 40, 0.62) 52%,
+    rgba(26, 17, 40, 0) 100%
   );
 }
 
@@ -227,9 +227,9 @@ html.lenis body {
   /* Cień pod tekstem: gdy billboard przechodzi za literami,
      akapit i tak pozostaje czytelny. */
   text-shadow:
-    0 1px 2px rgba(9, 6, 13, 0.95),
-    0 2px 12px rgba(9, 6, 13, 0.9),
-    0 0 30px rgba(9, 6, 13, 0.8);
+    0 1px 2px rgba(20, 12, 32, 0.95),
+    0 2px 12px rgba(20, 12, 32, 0.9),
+    0 0 30px rgba(20, 12, 32, 0.8);
 }
 
 /* Na telefonie scena wypełnia więcej kadru, więc tekst potrzebuje
@@ -238,9 +238,9 @@ html.lenis body {
   .hero__content {
     background: radial-gradient(
       ellipse 92% 78% at center,
-      rgba(9, 6, 13, 0.92) 0%,
-      rgba(9, 6, 13, 0.8) 55%,
-      rgba(9, 6, 13, 0.35) 100%
+      rgba(26, 17, 40, 0.94) 0%,
+      rgba(26, 17, 40, 0.82) 55%,
+      rgba(26, 17, 40, 0.4) 100%
     );
     backdrop-filter: blur(3px);
     -webkit-backdrop-filter: blur(3px);
@@ -250,7 +250,7 @@ html.lenis body {
     text-shadow:
       0 1px 3px rgba(9, 6, 13, 1),
       0 2px 14px rgba(9, 6, 13, 0.98),
-      0 0 34px rgba(9, 6, 13, 0.9);
+      0 0 34px rgba(20, 12, 32, 0.9);
   }
 }
 
@@ -313,8 +313,8 @@ main {
   /* Po wyłomie ekran robi się lżejszy — miasto reklam zostaje daleko. */
   background: radial-gradient(
     ellipse 65% 50% at 50% 45%,
-    rgba(43, 31, 61, 0.4) 0%,
-    rgba(10, 7, 14, 0.6) 65%,
+    rgba(62, 46, 88, 0.45) 0%,
+    rgba(33, 24, 48, 0.6) 65%,
     transparent 100%
   );
 }
@@ -374,9 +374,9 @@ main {
   /* Ciemniejsze niż reszta — w środku miasta reklam nagle robi się ciszej. */
   background: radial-gradient(
     ellipse 70% 55% at 50% 50%,
-    rgba(43, 31, 61, 0.55) 0%,
-    rgba(10, 7, 14, 0.72) 60%,
-    rgba(10, 7, 14, 0.85) 100%
+    rgba(62, 46, 88, 0.6) 0%,
+    rgba(33, 24, 48, 0.72) 60%,
+    rgba(33, 24, 48, 0.85) 100%
   );
 }
 
