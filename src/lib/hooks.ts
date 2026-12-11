@@ -1,24 +1,56 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 
 /**
- * Śledzi scroll strony jako wartość 0..1, ale tylko przez pierwszy ekran-film.
+ * Śledzi scroll CAŁEJ strony jako wartość 0..1.
  *
- * Celowo NIE nasłuchuję co piksela — cały scenariusz mieści się w pierwszych
- * ~2 ekranach. Dalsza strona to już treść, którą się czyta, i tam tło ma być spokojne.
+ * Historia sceny 3D rozgrywa się przez całą stronę — kamera ma przejechać
+ * przez miasto reklam, a potem przez wyłom, aż po finałową przestrzeń.
+ * Dlatego liczymy postęp względem pełnej długości dokumentu, nie pierwszych
+ * kilku ekranów.
  */
-export function useScrollProgress(distanceVh = 200) {
+export function useScrollProgress() {
   const [progress, setProgress] = useState(0)
-  const raf = useRef<number | null>(null)
 
   useEffect(() => {
+    // Bez requestAnimationFrame: prosty odczyt na każdym zdarzeniu scrolla.
+    // Wcześniejsza wersja z rAF nie aktualizowała stanu w tej przeglądarce —
+    // a rAF nie jest tu do niczego potrzebny.
+    const odczyt = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight
+      const raw = window.scrollY / Math.max(max, 1)
+      setProgress(Math.min(1, Math.max(0, raw)))
+    }
+    odczyt()
+    window.addEventListener('scroll', odczyt, { passive: true })
+    window.addEventListener('resize', odczyt)
+    // Lenis czasem nie wywołuje scroll na window — dodatkowy zapas na interwał.
+    const timer = window.setInterval(odczyt, 250)
+    return () => {
+      window.removeEventListener('scroll', odczyt)
+      window.removeEventListener('resize', odczyt)
+      window.clearInterval(timer)
+    }
+  }, [])
+
+  return progress
+}
+
+/**
+ * 0..1 — jak bardzo dana sekcja jest w kadrze.
+ * 0 = dopiero wchodzi od dołu, 1 = wychodzi górą.
+ */
+export function useSectionProgress(selektor: string) {
+  const [v, setV] = useState(0)
+  useEffect(() => {
+    const el = document.querySelector(selektor) as HTMLElement | null
+    if (!el) return
     const onScroll = () => {
-      if (raf.current !== null) return
-      raf.current = requestAnimationFrame(() => {
-        const max = (distanceVh / 100) * window.innerHeight
-        const raw = window.scrollY / Math.max(max, 1)
-        setProgress(Math.min(1, Math.max(0, raw)))
-        raf.current = null
-      })
+      const r = el.getBoundingClientRect()
+      const h = window.innerHeight
+      // Środek sekcji względem środka ekranu. -1 = poniżej, +1 = powyżej.
+      const srodek = r.top + r.height / 2
+      const odchylenie = (srodek - h / 2) / (h / 2 + r.height / 2)
+      setV(Math.max(0, Math.min(1, odchylenie)))
     }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
@@ -26,11 +58,9 @@ export function useScrollProgress(distanceVh = 200) {
     return () => {
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)
-      if (raf.current !== null) cancelAnimationFrame(raf.current)
     }
-  }, [distanceVh])
-
-  return progress
+  }, [selektor])
+  return v
 }
 
 /** Czy użytkownik prosi o mniej ruchu (Accessibility / bateria / motion sickness). */

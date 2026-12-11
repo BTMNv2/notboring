@@ -4,12 +4,10 @@ import { useScrollProgress, usePrefersReducedMotion, useSupportsWebGL } from './
 import { useLenis } from './lib/useLenis'
 
 export default function App() {
-  const progress = useScrollProgress(200)
+  // Postęp 0..1 w całym "filmie" strony — scena 3D steruje się nim.
+  const progress = useScrollProgress()
   const reducedMotion = usePrefersReducedMotion()
   const hasWebGL = useSupportsWebGL()
-
-  // inkLevel 1 = atrament szczelnie pokrywa wodę, 0 = woda czysta.
-  const inkLevel = 1 - progress
 
   const showScene = hasWebGL && !reducedMotion
 
@@ -17,15 +15,13 @@ export default function App() {
 
   return (
     <>
+      {/* Scena 3D jest tłem CAŁEJ strony — kamera przechodzi przez miasto
+          reklam, gdy przewijasz. Treść czytelnicza jest nad nią, na ciemnej
+          warstwie z lekkim zaciemnieniem. */}
+      {showScene ? <Scene postep={progress} /> : <div className="scena-zapasowa" aria-hidden />}
+
       <main className="layer">
         <section className="hero" aria-labelledby="hero-title">
-          {/* Scena siedzi W HERO — wyjeżdża z nim przy scrollu, nie leży pod treścią. */}
-          {showScene ? (
-            <Scene inkLevel={inkLevel} />
-          ) : (
-            <div className="hero__fallback" aria-hidden />
-          )}
-
           <div className="hero__content">
             <p className="eyebrow">manifest, nie oferta</p>
             <h1 id="hero-title">
@@ -108,6 +104,19 @@ export default function App() {
             Nie przeszedłem na emeryturę po wielkim sukcesie, bo takiego nie było.
             Przeszedłem do punktu, w którym wiem, co robię dobrze i czego nie robię
             wcale. Ten drugi spis jest dłuższy i to jest w porządku.
+          </p>
+        </section>
+
+        {/* WYŁOM — moment ciszy. Pełny ekran, pusta rama, ani jednego słowa
+            poza jednym. Tutaj historia zmienia kierunek: tłum zostaje za nami. */}
+        <section className="wylom" aria-labelledby="wylom-title">
+          <div className="wylom__rama" aria-hidden />
+          <h2 id="wylom-title" className="wylom__tytul">
+            Nie ma tu nic.
+          </h2>
+          <p className="wylom__opis">
+            W całym tym tłumie reklam jedna jest pusta. Nie większa. Nie głośniejsza.
+            Po prostu nie krzyczy.
           </p>
         </section>
 
