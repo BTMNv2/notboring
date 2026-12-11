@@ -20,7 +20,7 @@ import { RGBELoader } from 'three/examples/jsm/loaders/RGBELoader.js'
  */
 export function HdrOtoczenie({ intensywnosc = 1.0 }: { intensywnosc?: number }) {
   const { gl, scene } = useThree()
-  const hdr = useLoader(RGBELoader, '/hdri/studio_small_03_1k.hdr')
+  const hdr = useLoader(RGBELoader, './hdri/studio_small_03_1k.hdr')
 
   useEffect(() => {
     if (!hdr) return
