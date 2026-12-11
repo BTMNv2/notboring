@@ -4,6 +4,7 @@ import * as THREE from 'three'
 import { Forma } from './Forma'
 import { utworzPotok } from './potok'
 import { HdrOtoczenie } from './HdrOtoczenie'
+import { PoleLineii } from './PoleLineii'
 
 /**
  * Scena w duchu igloo.inc: JEDEN obiekt w ciemnej przestrzeni.
@@ -100,15 +101,20 @@ export function Scene({ postep }: { postep: number }) {
   const spokoj = Math.min(1, Math.max(0, postep * 1.2))
 
   return (
-    <div
-      aria-hidden
-      style={{
-        position: 'fixed',
-        inset: 0,
-        zIndex: 1,
-        pointerEvents: 'none',
-      }}
-    >
+    <>
+      {/* POLE LINII — chaos koloru na górze, cisza na dole.
+          To ono opowiada historię: góra strony to tłum krzyczących,
+          kolorowych reklam (celowo spoza palety), dół to spokój. */}
+      <div
+        aria-hidden
+        style={{
+          position: 'fixed',
+          inset: 0,
+          zIndex: 1,
+          pointerEvents: 'none',
+          opacity: 0.92,
+        }}
+      >
       <Canvas
         dpr={[1, 2]}
         camera={{ position: [0, 0.2, 7], fov: 34, near: 0.1, far: 40 }}
@@ -133,6 +139,15 @@ export function Scene({ postep }: { postep: number }) {
           <Forma spokoj={spokoj} kursor={kursor} />
         </group>
       </Canvas>
-    </div>
+      </div>
+
+      {/* POLE LINII na wierzchu sceny 3D — to ono ma być widoczne.
+          Kula jest dyskretnym tłem (opacity 0.92), a chaos linii
+          jest głównym motywem: góra = tłum, dół = cisza.
+          main ma zIndex 10, więc tekst pozostaje na wierzchu. */}
+      <div style={{ position: 'fixed', inset: 0, zIndex: 2, pointerEvents: 'none' }}>
+        <PoleLineii postep={spokoj} />
+      </div>
+    </>
   )
 }

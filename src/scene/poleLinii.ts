@@ -103,9 +103,10 @@ export class PoleLinii {
     const W = canvas.width
     const H = canvas.height
 
-    // Czyszczenie pełne — ciemne tło jak reszta strony
-    ctx.fillStyle = 'rgba(20, 14, 30, 1)'
-    ctx.fillRect(0, 0, W, H)
+    // Czyszczenie Z PRZEZROCZYSTOŚCIĄ — canvas leży POD sceną 3D
+    // i musi przepuszczać tło strony. Wcześniej pełne krycie
+    // zakrywało wszystko pod spodem.
+    ctx.clearRect(0, 0, W, H)
 
     // Im większy spokój, tym:
     //  - mniej linii widocznych (gasną od dołu ekranu)
