@@ -232,6 +232,28 @@ html.lenis body {
     0 0 30px rgba(9, 6, 13, 0.8);
 }
 
+/* Na telefonie scena wypełnia więcej kadru, więc tekst potrzebuje
+   mocniejszej osłony — billboardy przechodziły pod akapitem i go brudziły. */
+@media (max-width: 640px) {
+  .hero__content {
+    background: radial-gradient(
+      ellipse 92% 78% at center,
+      rgba(9, 6, 13, 0.92) 0%,
+      rgba(9, 6, 13, 0.8) 55%,
+      rgba(9, 6, 13, 0.35) 100%
+    );
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+  }
+
+  .lead {
+    text-shadow:
+      0 1px 3px rgba(9, 6, 13, 1),
+      0 2px 14px rgba(9, 6, 13, 0.98),
+      0 0 34px rgba(9, 6, 13, 0.9);
+  }
+}
+
 /* ---- SEKcje ---- */
 main {
   display: block;
@@ -409,6 +431,30 @@ main {
 @media (prefers-reduced-motion: reduce) {
   .wylom__rama {
     animation: none;
+  }
+}
+
+/* Na telefonie ekran jest wąski i wysoki — rama wychodziła poza górną krawędź.
+   Zmniejszamy ją i zacieśniamy odstępy, żeby cały moment ciszy był widoczny. */
+@media (max-width: 640px) {
+  .wylom {
+    min-height: 100svh;
+    gap: 1.25rem;
+    padding: 4rem 1.25rem;
+    justify-content: center;
+  }
+
+  .wylom__rama {
+    width: clamp(110px, 34vw, 150px);
+  }
+
+  .wylom__tytul {
+    font-size: clamp(1.9rem, 9vw, 2.6rem);
+  }
+
+  .wylom__opis {
+    font-size: 0.95rem;
+    max-width: 32ch;
   }
 }
 

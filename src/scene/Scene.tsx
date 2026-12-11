@@ -204,8 +204,11 @@ function Miasto({ postep }: { postep: number }) {
         <pointLight position={[0, 0, -0.5]} intensity={2.6} distance={9} color="#ffc48a" />
         {/* Płaszczyzna poświaty MUSI być mała i bardzo przezroczysta.
             Przy dużej (4.4 x 3) i kamerze z bliska wypełniała kadr
-            i wyglądała jak szary prostokąt za tekstem. */}
-        <mesh position={[0, 0, -0.25]}>
+            i wyglądała jak szary prostokąt za tekstem.
+            Na telefonie kadr jest węższy — scena przybliżona, więc
+            płaszczyzna rosła proporcjonalnie i zasłaniała tekst.
+            Tam zostawiamy tylko światło punktowe, bez płaszczyzny. */}
+        <mesh position={[0, 0, -0.25]} visible={window.innerWidth > 640}>
           <planeGeometry args={[2.6, 1.7]} />
           <meshBasicMaterial color="#ffb070" transparent opacity={0.07} />
         </mesh>
