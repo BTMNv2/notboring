@@ -1,0 +1,23 @@
+# zależności
+node_modules/
+.pnpm-store/
+
+# buildy
+dist/
+strona-jednym-plikiem/
+strona.html
+
+# zrzuty testowe
+*.png
+.playwright-mcp/
+
+# klucze — NIGDY do repo
+.ssh/
+*.pem
+*.key
+
+# systemowe
+.DS_Store
+Thumbs.db
+*.log
+*.tsbuildinfo

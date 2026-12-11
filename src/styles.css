@@ -1,0 +1,317 @@
+/* ============================================================
+   notboring.pl — system wizualny
+   Paleta A: fiolet + ciepły pomarańcz (split-complementary).
+   Zasada: na pomarańczowym tle tylko CIEMNY tekst (kontrast 7.97:1).
+   Biały na pomarańczu ma 2.01:1 — nieczytelny, zakazany.
+   ============================================================ */
+
+:root {
+  /* Tła */
+  --bg-deep: #14101f;
+  --bg-panel: #1e1830;
+  --bg-raised: #261e3a;
+
+  /* Fiolet */
+  --violet: #6b4e9b;
+  --violet-soft: #b49be0;
+  --violet-dim: #4a3a6b;
+
+  /* Ciepłe akcenty */
+  --orange: #ff8a3d;
+  --orange-deep: #d9651f;
+  --amber: #f2a93b;
+
+  /* Tekst */
+  --text: #f2ede6;
+  --text-dim: #a79fb8;
+  --text-faint: #6f6785;
+
+  --line: rgba(242, 237, 230, 0.1);
+
+  --font-display: 'Iowan Old Style', 'Palatino Linotype', 'Georgia', serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', monospace;
+
+  --measure: 58ch;
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--bg-deep);
+  color: var(--text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Lenis: wyłączamy natywne smooth, żeby nie dublować */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+/* Warstwa treści nad canvasem 3D */
+.layer {
+  position: relative;
+  z-index: 10;
+}
+
+/* ---- HERO ---- */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: var(--gutter);
+  padding-bottom: 7rem;
+  gap: 1.1rem;
+  overflow: hidden;
+  /* Tło pod sceną: ciepły fiolet przechodzący w ciemność.
+     Gdy WebGL nie działa albo użytkownik prosi o mniej ruchu — to jest strona. */
+  background: radial-gradient(
+      ellipse 90% 70% at 50% 18%,
+      rgba(107, 78, 155, 0.34) 0%,
+      rgba(46, 30, 66, 0.5) 45%,
+      transparent 74%
+    ),
+    radial-gradient(ellipse 60% 45% at 62% 30%, rgba(255, 138, 61, 0.12) 0%, transparent 70%),
+    var(--bg-deep);
+}
+
+/* Treść hero ponad sceną */
+.hero__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.hero__fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(
+      ellipse 80% 60% at 50% 25%,
+      rgba(107, 78, 155, 0.4) 0%,
+      transparent 70%
+    ),
+    radial-gradient(ellipse 50% 40% at 60% 35%, rgba(255, 138, 61, 0.15) 0%, transparent 72%);
+}
+
+.eyebrow {
+  font-size: 0.7rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 9.5vw, 7rem);
+  line-height: 0.94;
+  letter-spacing: -0.025em;
+  max-width: 14ch;
+  text-wrap: balance;
+}
+
+.hero h1 .accent {
+  color: var(--orange);
+  font-style: italic;
+}
+
+.lead {
+  max-width: 44ch;
+  font-size: clamp(1rem, 2vw, 1.125rem);
+  line-height: 1.6;
+  color: var(--text-dim);
+  text-wrap: pretty;
+}
+
+/* ---- SEKcje ---- */
+main {
+  display: block;
+}
+
+.panel {
+  min-height: 0;
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: clamp(4rem, 11vw, 9rem) var(--gutter);
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.panel__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: var(--orange);
+  opacity: 0.8;
+}
+
+.panel h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.7rem, 4.2vw, 2.9rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  margin-bottom: 0.35rem;
+  text-wrap: balance;
+}
+
+.panel p {
+  font-size: 1.0625rem;
+  line-height: 1.68;
+  color: var(--text-dim);
+  text-wrap: pretty;
+}
+
+.panel p strong {
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* ---- CTA — poprawiony: marginesy, własny układ ---- */
+.cta {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: clamp(5rem, 12vw, 10rem) var(--gutter) clamp(4rem, 8vw, 7rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.cta h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2rem, 5.5vw, 3.6rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.cta p {
+  font-size: 1.0625rem;
+  line-height: 1.68;
+  color: var(--text-dim);
+  max-width: 46ch;
+}
+
+.cta__mail {
+  align-self: flex-start;
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.85rem 1.6rem;
+  background: var(--orange);
+  /* ZASADA: na pomarańczu ciemny tekst. Biały dałby 2.01:1. */
+  color: #14101f;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  border-radius: 999px;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.cta__mail:hover {
+  background: var(--amber);
+  transform: translateY(-1px);
+}
+
+.cta__mail:focus-visible {
+  outline: 2px solid var(--violet-soft);
+  outline-offset: 3px;
+}
+
+/* ---- FOOTER ---- */
+.footer {
+  border-top: 1px solid var(--line);
+  padding: 2rem var(--gutter);
+  font-size: 0.78rem;
+  color: var(--text-faint);
+  text-align: center;
+}
+
+/* ---- Scroll hint ---- */
+.scroll-hint {
+  position: absolute;
+  bottom: 1.75rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  pointer-events: none;
+}
+
+.lead--small {
+  font-size: 0.95rem;
+  color: var(--text-faint);
+  max-width: 40ch;
+}
+
+.scroll-hint__bar {
+  width: 1px;
+  height: 36px;
+  background: linear-gradient(to bottom, var(--orange), transparent);
+  transform-origin: top;
+}
+
+.scroll-hint__bar--idle {
+  animation: hint 2s ease-in-out infinite;
+}
+
+@keyframes hint {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ---- Dostępność ---- */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-hint__bar--idle {
+    animation: none;
+  }
+  .cta__mail {
+    transition: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero h1 {
+    max-width: 100%;
+  }
+  .panel {
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+  }
+}
