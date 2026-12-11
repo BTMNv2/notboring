@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8">
+<style>
+  body{margin:0;background:#14101f;color:#f2ede6;font-family:system-ui,sans-serif;padding:40px;width:1000px}
+  h1{font-family:Georgia,serif;font-weight:400;font-size:26px;margin:0 0 6px}
+  p.sub{color:#a79fb8;margin:0 0 28px;font-size:14px}
+  .bar{display:flex;height:76px;border-radius:10px;overflow:hidden;margin-bottom:10px}
+  .mine{background:#ff8a3d;width:3.6%;display:flex;align-items:center;justify-content:center;color:#14101f;font-weight:700;font-size:12px}
+  .libs{background:#4a3a6b;flex:1;display:flex;align-items:center;justify-content:center;color:#e8deff;font-size:15px;letter-spacing:.02em}
+  .legend{display:flex;gap:28px;font-size:13px;color:#a79fb8;margin-bottom:34px}
+  .dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px;vertical-align:middle}
+  .grid{display:flex;gap:18px;margin-top:8px}
+  .card{flex:1;background:#1e1830;border-radius:12px;padding:18px}
+  .card h3{margin:0 0 8px;font-size:15px;color:#f2ede6}
+  .card .big{font-size:32px;font-weight:700;color:#ff8a3d;margin:0 0 4px}
+  .card .big.ok{color:#b49be0}
+  .card small{color:#a79fb8;font-size:12.5px;line-height:1.5;display:block}
+  h2{font-size:15px;color:#f2ede6;margin:34px 0 10px;font-weight:600}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  td{padding:9px 6px;border-bottom:1px solid rgba(242,237,230,.09);color:#a79fb8}
+  td:first-child{color:#f2ede6}
+  .bad{color:#ff8a3d} .good{color:#b49be0}
+</style></head><body>
+<h1>Z czego składa się Twoja strona</h1>
+<p class="sub">Cała strona po pobraniu przez internet — 269 KB</p>
+<div class="bar">
+  <div class="mine">4%</div>
+  <div class="libs">96% — biblioteki do rysowania wody</div>
+</div>
+<div class="legend">
+  <span><span class="dot" style="background:#ff8a3d"></span>Twoja strona: tekst, kolory, układ — 4%</span>
+  <span><span class="dot" style="background:#4a3a6b"></span>Biblioteki rysujące wodę — 96%</span>
+</div>
+
+<h2>Co to oznacza w praktyce</h2>
+<div class="grid">
+  <div class="card"><div class="big bad">~3–4 s</div><small>tyle czekasz na telefonie<br>ze słabym zasięgiem</small></div>
+  <div class="card"><div class="big bad">269 KB</div><small>tyle pobiera przeglądarka,<br>zanim zobaczy pierwsze słowo</small></div>
+  <div class="card"><div class="big good">~20 KB</div><small>tyle mogłoby to ważyć<br>po uproszczeniu</small></div>
+</div>
+
+<h2>Trzy możliwości</h2>
+<table>
+  <tr><td><b>1. Przepisać rysowanie wody prościej</b></td><td>strona ~20 KB, ładuje się niemal od razu. Woda wygląda <b>tak samo</b>.</td></tr>
+  <tr><td><b>2. Zostawić jak jest</b></td><td>wszystko działa, ale na słabym telefonie widać czekanie.</td></tr>
+  <tr><td><b>3. Usunąć wodę</b></td><td>strona ~15 KB, ale znika cała scena — zostaje tekst na tle.</td></tr>
+</table>
+</body></html>

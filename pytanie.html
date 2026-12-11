@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8">
+<style>
+  body{margin:0;background:#0d0b12;color:#f2ede6;font-family:system-ui,sans-serif}
+  .wrap{max-width:1100px;margin:0 auto;padding:34px}
+  h1{font-family:Georgia,serif;font-weight:400;font-size:25px;margin:0 0 4px}
+  p.sub{color:#a79fb8;font-size:13.5px;margin:0 0 26px}
+  .row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+  .box{border-radius:12px;overflow:hidden;background:#191425;border:1px solid rgba(255,255,255,.07)}
+  .scene{height:200px;position:relative;overflow:hidden}
+  .label{padding:12px 14px}
+  .label b{display:block;font-size:14px;margin-bottom:3px}
+  .label span{font-size:12px;color:#a79fb8;line-height:1.45}
+  .s1{background:#121019}
+  .bill{position:absolute;background:#b81c1c;color:#fff;font:700 9px/1 system-ui;padding:5px 7px;border-radius:2px;letter-spacing:.04em}
+  .s2{background:#151020;display:flex;align-items:center;justify-content:center}
+  .empty{width:74px;height:54px;border:2px dashed rgba(255,138,61,.6);border-radius:3px}
+  .s3{background:radial-gradient(ellipse at 50% 45%, #2b1f45 0%, #0d0b12 70%);display:flex;align-items:center;justify-content:center}
+  .word{font-family:Georgia,serif;font-style:italic;color:#ff8a3d;font-size:27px}
+  .opt{margin-top:22px;font-size:13.5px;color:#a79fb8}
+  .opt b{color:#f2ede6}
+</style></head><body><div class="wrap">
+<h1>Jaką historię opowiada scena</h1>
+<p class="sub">Trzy etapy, przez które przechodzisz scrollem.</p>
+<div class="row">
+  <div class="box"><div class="scene s1" id="s1"></div><div class="label"><b>1. Tłum</b><span>Jesteś w środku. Wszędzie te same krzyczące reklamy.</span></div></div>
+  <div class="box"><div class="scene s2"><div class="empty"></div></div><div class="label"><b>2. Wyłom</b><span>Jedna reklama jest pusta. Nie większa — milcząca.</span></div></div>
+  <div class="box"><div class="scene s3"><div class="word">pomysł</div></div><div class="label"><b>3. Przestrzeń</b><span>Za nim nie ma nic. Cisza. Ty i myśl.</span></div></div>
+</div>
+<div class="opt">Billboardy szare z <b>czerwonym tłem</b> = tłum. <b>Pomarańcz</b> = Twoja myśl.</div>
+</div>
+<script>
+  var b=document.getElementById('s1'), t=['SELL','PROMOCJA','OKAZJA','-70%','TYLKO DZIŚ','NOWOŚĆ','WYPRZEDAŻ','HIT','GRATIS','1+1'];
+  for(var i=0;i<30;i++){var e=document.createElement('div');e.className='bill';e.textContent=t[i%t.length];
+    e.style.left=(Math.random()*88)+'%';e.style.top=(Math.random()*82)+'%';
+    e.style.opacity=(0.3+Math.random()*0.55);
+    e.style.transform='scale('+(0.6+Math.random()*0.7)+') rotate('+(Math.random()*10-5)+'deg)';b.appendChild(e);}
+</script></body></html>
