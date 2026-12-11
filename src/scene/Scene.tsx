@@ -1,8 +1,9 @@
-import { useMemo, useEffect, useRef } from 'react'
+import { useMemo, useEffect, useRef, Suspense } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import { Forma } from './Forma'
 import { utworzPotok } from './potok'
+import { HdrOtoczenie } from './HdrOtoczenie'
 
 /**
  * Scena w duchu igloo.inc: JEDEN obiekt w ciemnej przestrzeni.
@@ -111,10 +112,19 @@ export function Scene({ postep }: { postep: number }) {
       <Canvas
         dpr={[1, 2]}
         camera={{ position: [0, 0.2, 7], fov: 34, near: 0.1, far: 40 }}
-        gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
+        gl={{
+          antialias: true,
+          alpha: true,
+          powerPreference: 'high-performance',
+          toneMapping: THREE.ACESFilmicToneMapping,
+          outputColorSpace: THREE.SRGBColorSpace,
+        }}
         style={{ background: 'transparent' }}
         shadows
       >
+        <Suspense fallback={null}>
+          <HdrOtoczenie intensywnosc={1.15} />
+        </Suspense>
         <Potok />
         <Kamera kursor={kursor} />
         <Swiatlo />
