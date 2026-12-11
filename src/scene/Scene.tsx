@@ -1,20 +1,18 @@
 import { useMemo, useEffect, useRef, Suspense } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
-import { Forma } from './Forma'
+import { ObiektDruku } from './ObiektDruku'
 import { utworzPotok } from './potok'
 import { HdrOtoczenie } from './HdrOtoczenie'
 import { PoleLineii } from './PoleLineii'
 
 /**
- * Scena w duchu igloo.inc: JEDEN obiekt w ciemnej przestrzeni.
+ * Scena z SZPULĄ DRUKARSKĄ — jeden obiekt, motyw druku.
  *
- * Nie ma tu sceny, miasta, drogi, trawy ani billboardów. Jest forma,
- * która powoli się obraca, i światło studyjne. Prostota robi całą robotę.
+ * Szpula (wałek z farbą) powoli obraca się wokół osi poziomej.
+ * Tło w kolorze papieru (#faf8f5), światło studyjne, HDR i postprocessing.
  *
  * Obiekt pozycjonujemy na prawo od centrum — po lewej siedzi typografia.
- * Skala mała (1 jednostka) i kamera daleko, więc forma zostaje tłem,
- * a nie tapetą.
  */
 
 function Potok() {
@@ -41,31 +39,35 @@ function Swiatlo() {
     // Główne światło krąży BARDZO wolno — odblaski zmieniają się co sekundy,
     // ale nie ma wrażenia ruchu mechanicznego.
     if (klucz.current) {
-      klucz.current.position.x = Math.sin(t * 0.12) * 5
-      klucz.current.position.z = Math.cos(t * 0.12) * 5
+      klucz.current.position.x = Math.sin(t * 0.12) * 4
+      klucz.current.position.z = Math.cos(t * 0.12) * 4
     }
     if (accent.current) {
-      // Ciepły akcent pulsuje bardzo delikatnie — to on daje "życie" szkle
+      // Ciepły akcent pulsuje bardzo delikatnie — to on daje "życie" metalom
       accent.current.intensity = 11 + Math.sin(t * 0.5) * 3
     }
   })
 
   return (
     <>
-      <ambientLight intensity={0.18} />
+      <ambientLight intensity={0.22} />
+      {/* KEY LIGHT — główne źródło */}
       <directionalLight
         ref={klucz}
-        position={[4, 4, 4]}
-        intensity={2.4}
-        color="#fff4e8"
+        position={[3.5, 3.5, 3]}
+        intensity={2.8}
+        color="#fff8f0"
         castShadow
         shadow-mapSize-width={1024}
         shadow-mapSize-height={1024}
+        shadow-bias={-0.0002}
       />
-      {/* Chłodna krawędź z tyłu — buduje kontur obiektu */}
-      <directionalLight position={[-5, -1, -4]} intensity={1.1} color="#8fa8ff" />
-      {/* Ciepły akcent — kolor z palety strony */}
-      <pointLight ref={accent} position={[2.6, 1.2, 2.0]} intensity={18} distance={9} color="#ff8a3d" />
+      {/* FILL LIGHT — wypełnia cienie, żeby nie były czarne */}
+      <directionalLight position={[-3, 1.5, 2]} intensity={1.0} color="#e8dcc8" />
+      {/* RIM LIGHT — chłodna krawędź z tyłu buduje kontur */}
+      <directionalLight position={[-4, -0.5, -3.5]} intensity={1.2} color="#8fa8ff" />
+      {/* ACCENT — ciepły punktowy akcent z palety strony */}
+      <pointLight ref={accent} position={[2.0, 1.5, 2.5]} intensity={18} distance={8} color="#ff8a3d" />
     </>
   )
 }
@@ -73,13 +75,13 @@ function Swiatlo() {
 function Kamera({ kursor }: { kursor: React.MutableRefObject<THREE.Vector2> }) {
   const { camera } = useThree()
   useEffect(() => {
-    camera.position.set(0, 0.2, 7)
+    camera.position.set(0, 0.15, 4.5)
     camera.lookAt(0, 0, 0)
   }, [camera])
   useFrame((_state, delta) => {
-    // Kursor przesuwa widok o niecały metr — "obejrzyj to ze strony"
-    camera.position.x = THREE.MathUtils.damp(camera.position.x, kursor.current.x * 0.5, 2.5, delta)
-    camera.position.y = THREE.MathUtils.damp(camera.position.y, 0.2 + kursor.current.y * 0.35, 2.5, delta)
+    // Kursor przesuwa widok subtelnie — "obejrzyj to z innej strony"
+    camera.position.x = THREE.MathUtils.damp(camera.position.x, kursor.current.x * 0.4, 2.5, delta)
+    camera.position.y = THREE.MathUtils.damp(camera.position.y, 0.15 + kursor.current.y * 0.3, 2.5, delta)
     camera.lookAt(0, 0, 0)
   })
   return null
@@ -117,26 +119,27 @@ export function Scene({ postep }: { postep: number }) {
       >
       <Canvas
         dpr={[1, 2]}
-        camera={{ position: [0, 0.2, 7], fov: 34, near: 0.1, far: 40 }}
+        camera={{ position: [0, 0.15, 4.5], fov: 38, near: 0.1, far: 40 }}
         gl={{
           antialias: true,
-          alpha: true,
+          alpha: false,
           powerPreference: 'high-performance',
           toneMapping: THREE.ACESFilmicToneMapping,
           outputColorSpace: THREE.SRGBColorSpace,
         }}
-        style={{ background: 'transparent' }}
+        style={{ background: '#faf8f5' }}
         shadows
       >
+        <color attach="background" args={['#faf8f5']} />
         <Suspense fallback={null}>
           <HdrOtoczenie intensywnosc={1.15} />
         </Suspense>
         <Potok />
         <Kamera kursor={kursor} />
         <Swiatlo />
-        {/* Obiekt na prawo od środka — po lewej typografia */}
-        <group position={[2.15, -0.25, 0]}>
-          <Forma spokoj={spokoj} kursor={kursor} />
+        {/* Szpula drukarska na prawo od środka — po lewej typografia */}
+        <group position={[1.6, 0, 0]}>
+          <ObiektDruku spokoj={spokoj} />
         </group>
       </Canvas>
       </div>
