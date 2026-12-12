@@ -44,7 +44,10 @@ export default function App() {
   }, [reducedMotion])
 
 
-  useLenis(!reducedMotion)
+  // Jeden CSS var na hero, aktualizowany z instancji Lenis (bez reflow).
+  useLenis(!reducedMotion, (y) => {
+    heroRef.current?.style.setProperty('--hero-scroll-przesuniecie', `${Math.round(y)}px`)
+  })
 
   // Spis treści pojawia się dopiero po przewinięciu hero.
   const [poHero, setPoHero] = useState(false)
@@ -114,16 +117,22 @@ export default function App() {
 
       <main className="layer">
         <section className="hero" aria-labelledby="hero-title" ref={heroRef}>
-          <div className="hero__warstwa">
-            {/* Slime za tekstem — organiczne, półprzezroczyste plamy */}
-            <div className="hero__slime" aria-hidden>
-              <span className="slime slime--1" />
-              <span className="slime slime--2" />
-              <span className="slime slime--3" />
-              <span className="slime slime--4" />
-              <span className="slime slime--5" />
-            </div>
+          {/* Warstwa 0 — matowy papier bazowy (skośne cięcie = łączenie z Tezą) */}
+          <div className="hero__papier" aria-hidden />
 
+          {/* Warstwa 1 — miękkie pomarańczowe plamy, mogą wypływać pod sekcję */}
+          <div className="hero__slime" aria-hidden>
+            <span className="slime slime--1" />
+            <span className="slime slime--2" />
+            <span className="slime slime--3" />
+            <span className="slime slime--4" />
+            <span className="slime slime--5" />
+          </div>
+
+          {/* Warstwa 2 — ziarno papieru nad plamami (dociska je do faktury) */}
+          <div className="hero__ziarno" aria-hidden />
+
+          <div className="hero__warstwa">
             <div className="hero__content">
             <h1 id="hero-title" data-napis="Nie zamierzam cię nudzić">
               Nie <span className="akcent">zamierzam</span> cię nudzić

@@ -8,7 +8,7 @@ import Lenis from 'lenis'
  * To nie "ukryte" Lenis: scroll ma działać natywnie, Lenis tylko go wygładza,
  * więc dostępność (klawiatura, skróty, znajdź) pozostaje.
  */
-export function useLenis(enabled: boolean) {
+export function useLenis(enabled: boolean, onScroll?: (y: number) => void) {
   useEffect(() => {
     if (!enabled) return
 
@@ -19,6 +19,10 @@ export function useLenis(enabled: boolean) {
       syncTouch: false,
     })
 
+    // Callback scrolla — np. do aktualizacji jednego CSS vara (bez reflow).
+    const naScroll = (e: { scroll: number }) => onScroll?.(e.scroll)
+    if (onScroll) lenis.on('scroll', naScroll)
+
     let raf = 0
     const loop = (time: number) => {
       lenis.raf(time)
@@ -27,8 +31,9 @@ export function useLenis(enabled: boolean) {
     raf = requestAnimationFrame(loop)
 
     return () => {
+      if (onScroll) lenis.off('scroll', naScroll)
       cancelAnimationFrame(raf)
       lenis.destroy()
     }
-  }, [enabled])
+  }, [enabled, onScroll])
 }

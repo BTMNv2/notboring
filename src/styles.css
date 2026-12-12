@@ -116,8 +116,17 @@ html.lenis body {
 }
 
 /* ---- HERO (bez zmian) ---- */
+/* ============================================================
+   HERO — warstwy 0–4
+   0: matowy papier bazowy (skośne cięcie = łączenie z Tezą)
+   1: miękkie pomarańczowe plamy (mogą wypływać pod sekcję)
+   2: ziarno papieru nad plamami
+   3: (brak — w hero nie ma już osobnej pomarańczowej linii)
+   4: tekst
+   ============================================================ */
 .hero {
   position: relative;
+  z-index: 1; /* plamy mogą wypłynąć nad następną sekcję */
   min-height: 100svh;
   display: flex;
   flex-direction: column;
@@ -128,14 +137,38 @@ html.lenis body {
   padding-top: clamp(3rem, 11vh, 7rem);
   padding-bottom: 7rem;
   gap: 1.25rem;
-  overflow: hidden;
-  /* Matowy papier: ciepły, ciemniejszy ton + delikatne ziarno włókien.
-     Żadnych gradientów ani rozjaśnień — papier nie błyszczy. */
+  /* Nie obcinamy plam na dole, ale nie robimy poziomego paska. */
+  overflow-x: clip;
+  overflow-y: visible;
+  background: transparent;
+}
+
+/* Warstwa 0 — matowy papier bazowy; skośne cięcie = łączenie z Tezą. */
+.hero__papier {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
   background-color: var(--papier-ciemny);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - var(--laczenie-wysokosc)),
+    0 100%
+  );
+}
+
+/* Warstwa 2 — ziarno papieru nad plamami: dociska je do faktury. */
+.hero__ziarno {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
   background-image: var(--ziarno-papieru);
   background-size: 160px 160px;
-  background-blend-mode: multiply;
-  /* ŁĄCZENIE 1 — skośne cięcie: dolna krawędź hero opada z prawa na lewo. */
+  mix-blend-mode: multiply;
+  /* Ziarno tylko na papierze hero — odsłonięty skos ma zostać papierem
+     strony (jedno ziarno), inaczej robi się ciemniejszy pas. */
   clip-path: polygon(
     0 0,
     100% 0,
@@ -180,16 +213,16 @@ html.lenis body {
   transform-style: preserve-3d;
   transition: transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
   position: relative;
-  /* Lekkie rozmycie całego napisu + twarde warstwy w głąb = 3D z miękkim brzegiem. */
-  filter: blur(0.35px);
+  /* Brzegi liter zostają czyste. Głębia: 4 stopnie cienia w głąb,
+     pod nimi 3 warstwy dużego, miękkiego rozmycia (bloom na papierze). */
   text-shadow:
-    0 1px 0 rgba(26, 26, 26, 0.24),
+    0 1px 0 rgba(26, 26, 26, 0.26),
     0 2px 0 rgba(26, 26, 26, 0.2),
-    0 3px 0 rgba(26, 26, 26, 0.16),
-    0 4px 0 rgba(26, 26, 26, 0.12),
-    0 5px 0 rgba(26, 26, 26, 0.09),
-    0 6px 0 rgba(26, 26, 26, 0.06),
-    0 0 22px rgba(26, 26, 26, 0.12);
+    0 3px 0 rgba(26, 26, 26, 0.14),
+    0 4px 0 rgba(26, 26, 26, 0.09),
+    0 10px 18px rgba(26, 26, 26, 0.16),
+    0 22px 40px rgba(26, 26, 26, 0.11),
+    0 36px 64px rgba(26, 26, 26, 0.07);
 }
 
 /* Rozmnożenie: dwie kopie tego samego napisu pod spodem — lekko przesunięte,
@@ -221,6 +254,15 @@ html.lenis body {
 .hero h1 .akcent {
   color: var(--pomarancz-duzy);
   font-style: italic;
+  /* Osobny cień dla pomarańczowego słowa: ciepły, rdzawy — nie szary. */
+  text-shadow:
+    0 1px 0 var(--pomarancz-ciemny),
+    0 2px 0 rgba(186, 69, 32, 0.8),
+    0 3px 0 rgba(186, 69, 32, 0.55),
+    0 4px 0 rgba(186, 69, 32, 0.35),
+    0 10px 18px rgba(186, 69, 32, 0.2),
+    0 22px 40px rgba(186, 69, 32, 0.13),
+    0 36px 64px rgba(186, 69, 32, 0.08);
 }
 
 .litera {
@@ -993,6 +1035,7 @@ h2 {
    ============================================================ */
 .hero__warstwa {
   position: relative;
+  z-index: 4; /* warstwa 4 — tekst ponad plamami i ziarnem */
   width: 100%;
   /* Warstwa ma własną wysokość, żeby slime miały gdzie pływać —
      inaczej siedzą tylko w prostokącie tekstu. */
@@ -1003,23 +1046,32 @@ h2 {
   justify-content: center;
 }
 
+/* Warstwa 1 — plamy. Jeden CSS var z Lenisa przesuwa całą warstwę:
+   transform, więc bez reflow. Ujemny dół pozwala plamom wypłynąć
+   pod krawędź hero i musnąć kolejną sekcję. */
 .hero__slime {
   position: absolute;
-  inset: -10% -6%;
-  z-index: 0;
+  inset: -12% -8% -6%;
+  z-index: 1;
   pointer-events: none;
+  transform: translate3d(0, calc(var(--hero-scroll-przesuniecie, 0px) * 0.06), 0);
+  will-change: transform;
 }
 
 .slime {
   position: absolute;
   display: block;
-  filter: blur(22px);
+  /* Farba wsiąkająca w papier: mocny blur + mnożenie z fakturą. */
+  --rozmycie: 58px;
+  filter: blur(var(--rozmycie));
+  mix-blend-mode: multiply;
+  opacity: 0.32;
   will-change: border-radius, transform, opacity;
   animation:
-    slime-ksztalt 7s ease-in-out infinite,
-    slime-plyw 11s ease-in-out infinite,
-    slime-tlen 6s ease-in-out infinite,
-    slime-kolor 14s linear infinite;
+    slime-ksztalt 18s ease-in-out infinite,
+    slime-plyw 22s ease-in-out infinite,
+    slime-tlen 16s ease-in-out infinite,
+    slime-kolor 26s linear infinite;
 }
 
 .slime--1 {
@@ -1028,8 +1080,9 @@ h2 {
   top: 6%;
   left: 4%;
   background: radial-gradient(circle, rgba(255, 87, 34, 0.24) 0%, rgba(255, 87, 34, 0.16) 55%, rgba(255, 87, 34, 0) 78%);
-  animation-duration: 7.5s, 12s, 6.5s;
-  animation-delay: -2s, -5s, -1s;
+  --rozmycie: 64px;
+  animation-duration: 18s, 24s, 14s, 26s;
+  animation-delay: -2s, -5s, -1s, -3s;
 }
 
 .slime--2 {
@@ -1038,8 +1091,9 @@ h2 {
   bottom: 4%;
   right: 6%;
   background: radial-gradient(circle, rgba(253, 135, 97, 0.26) 0%, rgba(253, 135, 97, 0.16) 55%, rgba(253, 135, 97, 0) 78%);
-  animation-duration: 9s, 13.5s, 5s;
-  animation-delay: -6s, -11s, -3s;
+  --rozmycie: 72px;
+  animation-duration: 21s, 26s, 17s, 26s;
+  animation-delay: -6s, -11s, -3s, -9s;
 }
 
 .slime--3 {
@@ -1048,18 +1102,20 @@ h2 {
   top: 18%;
   right: 20%;
   background: radial-gradient(circle, rgba(186, 69, 32, 0.22) 0%, rgba(186, 69, 32, 0.14) 55%, rgba(186, 69, 32, 0) 78%);
-  animation-duration: 6s, 9.5s, 7s;
-  animation-delay: -9s, -2s, -7s;
+  --rozmycie: 80px;
+  animation-duration: 16s, 20s, 15s, 24s;
+  animation-delay: -9s, -2s, -7s, -5s;
 }
 
 .slime--4 {
-  width: 20vmin;
-  height: 20vmin;
-  top: 52%;
+  width: 26vmin;
+  height: 26vmin;
+  bottom: -4%;
   left: 16%;
   background: radial-gradient(circle, rgba(252, 176, 150, 0.26) 0%, rgba(252, 176, 150, 0.16) 55%, rgba(252, 176, 150, 0) 78%);
-  animation-duration: 8s, 10.5s, 5.5s;
-  animation-delay: -4s, -8s, -2s;
+  --rozmycie: 52px;
+  animation-duration: 19s, 23s, 16s, 24s;
+  animation-delay: -4s, -8s, -2s, -11s;
 }
 
 .slime--5 {
@@ -1068,8 +1124,9 @@ h2 {
   top: 12%;
   right: 34%;
   background: radial-gradient(circle, rgba(186, 69, 32, 0.2) 0%, rgba(186, 69, 32, 0.12) 55%, rgba(186, 69, 32, 0) 78%);
-  animation-duration: 5.5s, 8.5s, 4.5s;
-  animation-delay: -7s, -3s, -5s;
+  --rozmycie: 48px;
+  animation-duration: 15s, 19s, 14s, 22s;
+  animation-delay: -7s, -3s, -5s, -13s;
 }
 
 /* Kształt zmienia się jak slime: osiem punktów kontrolnych border-radius. */
@@ -1093,26 +1150,26 @@ h2 {
 @keyframes slime-kolor {
   0%,
   100% {
-    filter: blur(22px) hue-rotate(0deg) saturate(1);
+    filter: blur(var(--rozmycie, 58px)) hue-rotate(0deg) saturate(1);
   }
   40% {
-    filter: blur(22px) hue-rotate(-12deg) saturate(1.15);
+    filter: blur(var(--rozmycie, 58px)) hue-rotate(-12deg) saturate(1.15);
   }
   70% {
-    filter: blur(22px) hue-rotate(9deg) saturate(0.95);
+    filter: blur(var(--rozmycie, 58px)) hue-rotate(9deg) saturate(0.95);
   }
 }
 
 @keyframes slime-plyw {
   0%,
   100% {
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
   }
   33% {
-    transform: translate3d(6%, -5%, 0) scale(1.1);
+    transform: translate3d(5%, -4%, 0) scale(1.08) rotate(6deg);
   }
   66% {
-    transform: translate3d(-5%, 4%, 0) scale(0.9);
+    transform: translate3d(-4%, 3%, 0) scale(0.94) rotate(-5deg);
   }
 }
 
@@ -1120,19 +1177,27 @@ h2 {
 @keyframes slime-tlen {
   0%,
   100% {
-    opacity: 0.7;
+    opacity: 0.42;
   }
   50% {
-    opacity: 0.25;
+    opacity: 0.22;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  /* Slime zostają w ruchu — autor chce je widzieć w ruchu.
-     Wyłączamy tylko nachylanie nagłówka. */
+  /* W trybie ograniczonego ruchu plamy stoją — zostaje statyczna kompozycja. */
+  .slime {
+    animation: none;
+    opacity: 0.3;
+  }
+
   .hero h1 {
     transform: none;
     transition: none;
+  }
+
+  .hero__slime {
+    transform: none;
   }
 }
 
