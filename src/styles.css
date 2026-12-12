@@ -99,10 +99,6 @@ html.lenis body {
 .hero__content {
   position: relative;
   z-index: 2;
-  /* Tekst i efekty to jedna warstwa: litery mnożą się z tym, co pod nimi
-     (papier, slime, scena 3D), więc plama przechodząc pod tekstem
-     zabarwia go, zamiast leżeć na osobnej płachcie. */
-  mix-blend-mode: multiply;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -129,19 +125,7 @@ html.lenis body {
   max-width: 14ch;
   text-wrap: balance;
   color: var(--ink);
-  /* Efekt 3D: litera odkleja się od papieru cieniem „w głąb",
-     a cały tytuł delikatnie obraca się za kursorem. */
-  transform: perspective(1100px)
-    rotateX(calc(var(--tilt-y, 0) * -3.2deg))
-    rotateY(calc(var(--tilt-x, 0) * 3.2deg));
-  transform-style: preserve-3d;
-  transition: transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
-  text-shadow:
-    0 1px 0 rgba(26, 26, 26, 0.16),
-    0 2px 0 rgba(26, 26, 26, 0.11),
-    0 3px 0 rgba(26, 26, 26, 0.07),
-    0 5px 0 rgba(26, 26, 26, 0.04),
-    0 14px 28px rgba(26, 26, 26, 0.13);
+  text-shadow: var(--shadow-text);
 }
 
 .hero h1 .accent {
@@ -955,12 +939,6 @@ h2 {
   pointer-events: none;
 }
 
-.hero__slime--przod {
-  z-index: 3;
-  mix-blend-mode: multiply;
-  opacity: 0.7;
-}
-
 .slime {
   position: absolute;
   display: block;
@@ -978,7 +956,7 @@ h2 {
   height: 42vmin;
   top: 6%;
   left: 4%;
-  background: radial-gradient(circle at 38% 34%, rgba(255, 87, 34, 0.30), rgba(255, 87, 34, 0) 72%);
+  background: radial-gradient(circle at 38% 34%, rgba(255, 87, 34, 0.38), rgba(255, 87, 34, 0) 74%);
   animation-duration: 15s, 24s, 11s;
   animation-delay: -2s, -5s, -1s;
 }
@@ -988,7 +966,7 @@ h2 {
   height: 34vmin;
   bottom: 4%;
   right: 6%;
-  background: radial-gradient(circle at 60% 40%, rgba(255, 122, 62, 0.34), rgba(255, 122, 62, 0) 74%);
+  background: radial-gradient(circle at 60% 40%, rgba(255, 122, 62, 0.42), rgba(255, 122, 62, 0) 76%);
   animation-duration: 18s, 27s, 9s;
   animation-delay: -6s, -11s, -3s;
 }
@@ -998,7 +976,7 @@ h2 {
   height: 26vmin;
   top: 18%;
   right: 20%;
-  background: radial-gradient(circle at 45% 50%, rgba(214, 69, 28, 0.30), rgba(214, 69, 28, 0) 72%);
+  background: radial-gradient(circle at 45% 50%, rgba(214, 69, 28, 0.38), rgba(214, 69, 28, 0) 74%);
   animation-duration: 12s, 19s, 13s;
   animation-delay: -9s, -2s, -7s;
 }
@@ -1008,7 +986,7 @@ h2 {
   height: 20vmin;
   top: 52%;
   left: 16%;
-  background: radial-gradient(circle at 50% 40%, rgba(255, 160, 90, 0.36), rgba(255, 160, 90, 0) 72%);
+  background: radial-gradient(circle at 50% 40%, rgba(255, 160, 90, 0.44), rgba(255, 160, 90, 0) 76%);
   animation-duration: 16s, 21s, 8s;
   animation-delay: -4s, -8s, -2s;
 }
@@ -1018,7 +996,7 @@ h2 {
   height: 15vmin;
   top: 12%;
   right: 34%;
-  background: radial-gradient(circle at 40% 60%, rgba(178, 58, 22, 0.30), rgba(178, 58, 22, 0) 74%);
+  background: radial-gradient(circle at 40% 60%, rgba(178, 58, 22, 0.38), rgba(178, 58, 22, 0) 76%);
   animation-duration: 11s, 17s, 7s;
   animation-delay: -7s, -3s, -5s;
 }
@@ -1071,10 +1049,10 @@ h2 {
 @keyframes slime-tlen {
   0%,
   100% {
-    opacity: 0.62;
+    opacity: 0.7;
   }
   50% {
-    opacity: 0.2;
+    opacity: 0.25;
   }
 }
 
