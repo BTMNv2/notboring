@@ -546,6 +546,7 @@ h2 {
   font-size: 0.9375rem;
   font-weight: 600;
   line-height: 1.4;
+  text-decoration: none;
   cursor: pointer;
   transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }

@@ -25,6 +25,7 @@ export default defineConfig(({ mode }) => {
             input: {
               main: 'index.html',
               akta: 'akta/index.html',
+              maszyna: 'maszyna/index.html',
             },
             output: {
               manualChunks: {

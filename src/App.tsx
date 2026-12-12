@@ -353,12 +353,15 @@ export default function App() {
 
             <div className="arkusz__tresc">
               <p>
-                Małe maszyny do psucia <span className="akcent">schematów</span>. Ułóż nagłówek, który nie brzmi
-                jak nagłówek.
+                Małe maszyny do psucia <span className="akcent">schematów</span>. Pierwsza składa
+                nagłówek: dostajesz brief, tackę słów i wskaźnik, który mierzy, jak
+                bardzo Twoje zdanie brzmi jak zdanie z każdej innej kampanii.
               </p>
-              <button type="button" className="akcja">
-                Maszyna 1: Złóż nagłówek
-              </button>
+              <p>
+                <a className="akcja" href="./maszyna/">
+                  Maszyna 1: Złóż nagłówek
+                </a>
+              </p>
             </div>
           </div>
         </section>
