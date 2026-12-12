@@ -96,3 +96,41 @@ npm run build      → OK
 - `prefers-reduced-motion`: animacje plam `none`, transform `none`
 - trójkąt odsłonięty skosem: 240,9 vs papier Tezy 242,9 — brak ciemnej łaty
 - mobile: wylew przycięty do 40 px (padding Tezy 72 px) — bez kolizji z tekstem
+
+
+---
+
+## 8. Poprawka punktu B (morphing obrysu) — po zgłoszeniu przez właściciela
+
+**Problem wykryty:** tło plamy było gradientem gasnącym do pełnej przezroczystości
+przed krawędzią boxa, więc `border-radius` był niewidoczny — animacja kształtu
+działała technicznie, ale nie było jej widać.
+
+Dowód przed poprawką: różnica obrazu przy `border-radius: 0` wynosiła **0,123% pikseli**.
+
+**Co zmieniono:**
+- wypełnienie plam prawie jednolite (alfa na krawędzi 0,24–0,29 zamiast 0) → obrys =
+  realna krawędź `border-radius`, którą `blur` tylko zmiękcza;
+- blur obniżony do **45–48 px** (dolna połowa zakresu 45–85) — sylwetka czytelna;
+- trzy różne sekwencje morphingu: `plama-ksztalt-a`, `-b`, `-c` (asymetryczne
+  8-wartościowe promienie, 3–5 klatek), przypisane różnym plamom przez `--morph`.
+
+**Pomiary po poprawce:**
+
+| Metryka | Przed | Po |
+|---|---|---|
+| Różnica pikseli przy `border-radius: 0` | 0,123% | **2,28%** |
+| Różnica dwóch klatek morphingu (4 s) | — | **13,3% pikseli** |
+
+## 9. Chropowatość tła i cieniowanie (na prośbę właściciela)
+
+- dodana **czwarta warstwa tekstury**: `--chropowatosc-papieru` (`baseFrequency 0.62`,
+  4 oktawy, podbity kontrast przez `feComponentTransfer slope 2.2`), opacity 0.18
+- podbite alfy: ziarno 0.16, włókna 0.12, plamki 0.09
+- **cieniowanie papieru**: radialna winieta atramentowa (`rgba(26,26,26,0.045)` na brzegu)
+- **cieniowanie plam**: gradient z ciemniejszym rdzeniem i jaśniejszą krawędzią
+- **mocniejszy bloom nagłówka**: 4 warstwy rozmycia (10/22/36/52 px) + kontrolowany
+  `drop-shadow(0 24px 42px rgba(26,26,26,0.1))`
+
+Pomiar papieru (piksele neutralne, cały kadr): odchylenie jasności **1,9 → 12,05**,
+średnia jasność 227,5.

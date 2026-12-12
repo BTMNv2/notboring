@@ -49,9 +49,10 @@
   --line: var(--linia);
 
   /* Tekstura papieru: ziarno, włókna, plamki */
-  --włókna-papieru: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.72' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23w)' opacity='0.10'/%3E%3C/svg%3E");
-  --plamki-papieru: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='340'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.014' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='340' height='340' filter='url(%23p)' opacity='0.06'/%3E%3C/svg%3E");
-  --ziarno-papieru: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='z'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23z)' opacity='0.14'/%3E%3C/svg%3E");
+  --chropowatosc-papieru: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.62' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.2' intercept='-0.55'/%3E%3CfeFuncG type='linear' slope='2.2' intercept='-0.55'/%3E%3CfeFuncB type='linear' slope='2.2' intercept='-0.55'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23c)' opacity='0.18'/%3E%3C/svg%3E");
+  --włókna-papieru: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.72' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23w)' opacity='0.12'/%3E%3C/svg%3E");
+  --plamki-papieru: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='340'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.014' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='340' height='340' filter='url(%23p)' opacity='0.09'/%3E%3C/svg%3E");
+  --ziarno-papieru: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='z'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23z)' opacity='0.16'/%3E%3C/svg%3E");
 
   /* Typografia */
   --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -153,6 +154,12 @@ html.lenis body {
   z-index: 0;
   pointer-events: none;
   background-color: var(--papier);
+  /* Miękkie cieniowanie brzegów papieru — daje wrażenie rozmycia i głębi. */
+  background-image: radial-gradient(
+    ellipse 120% 92% at 50% 42%,
+    rgba(26, 26, 26, 0) 44%,
+    rgba(26, 26, 26, 0.045) 100%
+  );
   clip-path: polygon(
     0 0,
     100% 0,
@@ -168,14 +175,16 @@ html.lenis body {
   z-index: 2;
   pointer-events: none;
   background-image:
+    var(--chropowatosc-papieru),
     var(--włókna-papieru),
     var(--plamki-papieru),
     var(--ziarno-papieru);
   background-size:
+    120px 120px,
     220px 220px,
     340px 340px,
     160px 160px;
-  background-repeat: repeat, repeat, repeat;
+  background-repeat: repeat, repeat, repeat, repeat;
   mix-blend-mode: multiply;
   /* Tekstura tylko na papierze hero — odsłonięty skos ma zostać papierem
      strony (jedno ziarno), inaczej robi się ciemniejszy pas. */
@@ -223,9 +232,11 @@ html.lenis body {
     0 2px 0 rgba(26, 26, 26, 0.2),
     0 3px 0 rgba(26, 26, 26, 0.14),
     0 4px 0 rgba(26, 26, 26, 0.09),
-    0 10px 18px rgba(26, 26, 26, 0.16),
-    0 22px 40px rgba(26, 26, 26, 0.11),
-    0 36px 64px rgba(26, 26, 26, 0.07);
+    0 10px 18px rgba(26, 26, 26, 0.2),
+    0 22px 40px rgba(26, 26, 26, 0.15),
+    0 36px 64px rgba(26, 26, 26, 0.1),
+    0 52px 96px rgba(26, 26, 26, 0.07);
+  filter: drop-shadow(0 24px 42px rgba(26, 26, 26, 0.1));
 }
 
 /* Rozmnożenie: dwie kopie tego samego napisu pod spodem — lekko przesunięte,
@@ -263,9 +274,10 @@ html.lenis body {
     0 2px 0 rgba(186, 69, 32, 0.8),
     0 3px 0 rgba(186, 69, 32, 0.55),
     0 4px 0 rgba(186, 69, 32, 0.35),
-    0 10px 18px rgba(186, 69, 32, 0.2),
-    0 22px 40px rgba(186, 69, 32, 0.13),
-    0 36px 64px rgba(186, 69, 32, 0.08);
+    0 10px 18px rgba(186, 69, 32, 0.24),
+    0 22px 40px rgba(186, 69, 32, 0.17),
+    0 36px 64px rgba(186, 69, 32, 0.11),
+    0 52px 96px rgba(186, 69, 32, 0.07);
 }
 
 .litera {
@@ -1068,16 +1080,15 @@ h2 {
   position: absolute;
   display: block;
   /* Farba wsiąkająca w papier: mocny blur + mnożenie z fakturą. */
-  --rozmycie: 58px;
+  --rozmycie: 48px;
   filter: blur(var(--rozmycie));
   mix-blend-mode: multiply;
   opacity: 0.32;
   will-change: border-radius, transform, opacity;
-  animation:
-    plama-ksztalt 18s ease-in-out infinite,
-    plama-plyw 22s ease-in-out infinite,
-    plama-tlen 16s ease-in-out infinite,
-    plama-kolor 26s linear infinite;
+  animation-name: var(--morph, plama-ksztalt-a), plama-plyw, plama-tlen, plama-kolor;
+  animation-duration: 18s, 22s, 16s, 26s;
+  animation-timing-function: ease-in-out, ease-in-out, ease-in-out, linear;
+  animation-iteration-count: infinite;
 }
 
 .plama--1 {
@@ -1085,8 +1096,9 @@ h2 {
   height: 42vmin;
   top: 6%;
   left: 4%;
-  background: radial-gradient(circle, rgba(255, 87, 34, 0.24) 0%, rgba(255, 87, 34, 0.16) 55%, rgba(255, 87, 34, 0) 78%);
-  --rozmycie: 64px;
+  --morph: plama-ksztalt-a;
+  background: radial-gradient(circle at 40% 36%, rgba(255, 87, 34, 0.34) 0%, rgba(255, 87, 34, 0.31) 62%, rgba(255, 87, 34, 0.29) 100%);
+  --rozmycie: 46px;
   animation-duration: 18s, 24s, 14s, 26s;
   animation-delay: -2s, -5s, -1s, -3s;
 }
@@ -1096,8 +1108,9 @@ h2 {
   height: 34vmin;
   bottom: 4%;
   right: 6%;
-  background: radial-gradient(circle, rgba(253, 135, 97, 0.26) 0%, rgba(253, 135, 97, 0.16) 55%, rgba(253, 135, 97, 0) 78%);
-  --rozmycie: 72px;
+  --morph: plama-ksztalt-b;
+  background: radial-gradient(circle at 58% 44%, rgba(253, 135, 97, 0.32) 0%, rgba(253, 135, 97, 0.29) 62%, rgba(253, 135, 97, 0.27) 100%);
+  --rozmycie: 45px;
   animation-duration: 21s, 26s, 17s, 26s;
   animation-delay: -6s, -11s, -3s, -9s;
 }
@@ -1107,8 +1120,9 @@ h2 {
   height: 26vmin;
   top: 18%;
   right: 20%;
-  background: radial-gradient(circle, rgba(186, 69, 32, 0.22) 0%, rgba(186, 69, 32, 0.14) 55%, rgba(186, 69, 32, 0) 78%);
-  --rozmycie: 80px;
+  --morph: plama-ksztalt-c;
+  background: radial-gradient(circle at 48% 52%, rgba(186, 69, 32, 0.3) 0%, rgba(186, 69, 32, 0.27) 62%, rgba(186, 69, 32, 0.25) 100%);
+  --rozmycie: 48px;
   animation-duration: 16s, 20s, 15s, 24s;
   animation-delay: -9s, -2s, -7s, -5s;
 }
@@ -1118,8 +1132,9 @@ h2 {
   height: 26vmin;
   bottom: -4%;
   left: 16%;
-  background: radial-gradient(circle, rgba(252, 176, 150, 0.26) 0%, rgba(252, 176, 150, 0.16) 55%, rgba(252, 176, 150, 0) 78%);
-  --rozmycie: 52px;
+  --morph: plama-ksztalt-b;
+  background: radial-gradient(circle at 46% 42%, rgba(252, 176, 150, 0.32) 0%, rgba(252, 176, 150, 0.29) 62%, rgba(252, 176, 150, 0.27) 100%);
+  --rozmycie: 46px;
   animation-duration: 19s, 23s, 16s, 24s;
   animation-delay: -4s, -8s, -2s, -11s;
 }
@@ -1129,28 +1144,59 @@ h2 {
   height: 15vmin;
   top: 12%;
   right: 34%;
-  background: radial-gradient(circle, rgba(186, 69, 32, 0.2) 0%, rgba(186, 69, 32, 0.12) 55%, rgba(186, 69, 32, 0) 78%);
-  --rozmycie: 48px;
+  --morph: plama-ksztalt-c;
+  background: radial-gradient(circle at 44% 58%, rgba(186, 69, 32, 0.28) 0%, rgba(186, 69, 32, 0.26) 62%, rgba(186, 69, 32, 0.24) 100%);
+  --rozmycie: 45px;
   animation-duration: 15s, 19s, 14s, 22s;
   animation-delay: -7s, -3s, -5s, -13s;
 }
 
 /* Kształt zmienia się jak plama: osiem punktów kontrolnych border-radius. */
-@keyframes plama-ksztalt {
+@keyframes plama-ksztalt-a {
   0%,
   100% {
-    border-radius: 58% 42% 46% 54% / 52% 57% 43% 48%;
+    border-radius: 42% 58% 64% 36% / 48% 39% 61% 52%;
   }
   25% {
-    border-radius: 42% 58% 62% 38% / 61% 39% 61% 39%;
+    border-radius: 61% 39% 34% 66% / 56% 63% 37% 44%;
   }
   50% {
-    border-radius: 64% 36% 38% 62% / 43% 55% 45% 57%;
+    border-radius: 36% 64% 57% 43% / 39% 55% 45% 61%;
   }
   75% {
-    border-radius: 38% 62% 54% 46% / 58% 42% 58% 42%;
+    border-radius: 55% 45% 47% 53% / 63% 41% 59% 37%;
   }
 }
+
+@keyframes plama-ksztalt-b {
+  0%,
+  100% {
+    border-radius: 64% 36% 41% 59% / 37% 61% 39% 63%;
+  }
+  30% {
+    border-radius: 38% 62% 68% 32% / 65% 34% 66% 35%;
+  }
+  60% {
+    border-radius: 57% 43% 33% 67% / 44% 58% 42% 56%;
+  }
+  80% {
+    border-radius: 46% 54% 60% 40% / 52% 47% 53% 48%;
+  }
+}
+
+@keyframes plama-ksztalt-c {
+  0%,
+  100% {
+    border-radius: 51% 49% 62% 38% / 60% 42% 58% 40%;
+  }
+  35% {
+    border-radius: 68% 32% 44% 56% / 35% 66% 34% 65%;
+  }
+  70% {
+    border-radius: 40% 60% 53% 47% / 57% 38% 62% 43%;
+  }
+}
+
 
 /* Kolor przesuwa się w obrębie pomarańczu — od morelowego do czerwonego. */
 @keyframes plama-kolor {
