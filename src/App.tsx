@@ -251,7 +251,7 @@ export default function App() {
           className="arkusz arkusz--tunel arkusz--ciezki"
           aria-labelledby="tunel-tytul"
         >
-          <Laczenie ksztalt="zab" />
+          <Laczenie ksztalt="zab" wypelnij />
           <div className="arkusz__siatka tunel__siatka">
             <div className="tunel__tekst">
               <h2 id="tunel-tytul">Tu<span className="litera">n</span>el</h2>
@@ -276,7 +276,7 @@ export default function App() {
           className="arkusz arkusz--margines arkusz--gesty"
           aria-labelledby="margines-tytul"
         >
-          <Laczenie ksztalt="zygzak" />
+          <Laczenie ksztalt="zygzak" wypelnij />
           <div className="arkusz__siatka">
             <header className="arkusz__naglowek">
               <h2 id="margines-tytul">Ma<span className="litera">r</span>gines</h2>
@@ -311,7 +311,7 @@ export default function App() {
           className="arkusz arkusz--proba arkusz--ciezki"
           aria-labelledby="proba-tytul"
         >
-          <Laczenie ksztalt="karb" />
+          <Laczenie ksztalt="karb" wypelnij />
           <div className="arkusz__siatka">
             <header className="arkusz__naglowek">
               <h2 id="proba-tytul">Pr<span className="litera">ó</span>ba</h2>
@@ -334,7 +334,7 @@ export default function App() {
           className="arkusz arkusz--maszyna arkusz--gesty"
           aria-labelledby="maszyna-tytul"
         >
-          <Laczenie ksztalt="luk-wklesly" />
+          <Laczenie ksztalt="luk-wklesly" wypelnij />
           <div className="arkusz__siatka">
             <header className="arkusz__naglowek">
               <h2 id="maszyna-tytul">Masz<span className="litera">y</span>na</h2>
@@ -353,7 +353,7 @@ export default function App() {
         </section>
 
         <section id="kontakt" className="cta" aria-labelledby="cta-title">
-          <Laczenie ksztalt="szew" />
+          <Laczenie ksztalt="szew" wypelnij />
           <div className="cta__siatka">
             <div className="cta__blok">
               <h2 id="cta-title">Jeśli chcesz po<span className="litera">g</span>adać</h2>

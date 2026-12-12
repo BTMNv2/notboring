@@ -291,6 +291,23 @@ main {
   background-color: var(--bg-warm);
 }
 
+/* Kolor sekcji leżącej WYŻEJ — nim wypełniamy kształt szwu. */
+.arkusz--tunel {
+  --kolor-gory: var(--bg-paper); /* nad tunelem: Akta (papier) */
+}
+.arkusz--margines {
+  --kolor-gory: var(--bg-warm); /* nad marginesem: Tunel (ciepła biel) */
+}
+.arkusz--proba {
+  --kolor-gory: var(--papier-ciemny); /* nad próbą: Margines (ciemny papier) */
+}
+.arkusz--maszyna {
+  --kolor-gory: var(--bg-warm); /* nad maszyną: Próba (ciepła biel) */
+}
+.cta {
+  --kolor-gory: var(--papier-ciemny); /* nad kontaktem: Maszyna (ciemny papier) */
+}
+
 /* Sekcja reguł siedzi na głównym kolorze — papierze, nie na kremie. */
 .arkusz--reguly {
   background-color: var(--bg-paper);
