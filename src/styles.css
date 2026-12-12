@@ -49,6 +49,9 @@
   --line: var(--linia);
 
   /* Typografia */
+  --ziarno-papieru: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='z'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23z)' opacity='0.1'/%3E%3C/svg%3E");
+
+  /* Typografia */
   --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --gutter: clamp(1.25rem, 5vw, 4rem);
@@ -115,8 +118,12 @@ html.lenis body {
   padding-bottom: 7rem;
   gap: 1.25rem;
   overflow: hidden;
-  /* Papier jest tłem SAMEJ sekcji — o kilka tonów ciemniejszy niż reszta. */
-  background: var(--papier-ciemny);
+  /* Matowy papier: ciepły, ciemniejszy ton + delikatne ziarno włókien.
+     Żadnych gradientów ani rozjaśnień — papier nie błyszczy. */
+  background-color: var(--papier-ciemny);
+  background-image: var(--ziarno-papieru);
+  background-size: 160px 160px;
+  background-blend-mode: multiply;
 }
 
 .hero__content {
@@ -245,8 +252,13 @@ main {
 .cta {
   --edge: max(var(--pad-x), calc((100% - var(--maxw)) / 2));
   position: relative;
-  background: var(--bg-paper);
-  border-top: 1px solid var(--line);
+  background-color: var(--bg-paper);
+  /* Linia cięcia nie idzie przez całą szerokość: każda sekcja tnie się
+     w innym miejscu i na inną długość. Asymetria, nie reguła. */
+  background-image: linear-gradient(var(--linia), var(--linia));
+  background-repeat: no-repeat;
+  background-size: var(--kreska-szer, 58%) 1px;
+  background-position: var(--kreska-x, 0%) 0;
   padding-block: clamp(4.5rem, 11vw, 8rem);
   /* Żeby linia cięcia była widoczna po skoku do kotwicy. */
   scroll-margin-top: 1.5rem;
@@ -268,30 +280,65 @@ main {
 
 .arkusz::before,
 .cta::before {
-  left: var(--edge);
+  left: var(--kreska-x, 0%);
 }
 
 .arkusz::after,
 .cta::after {
-  right: var(--edge);
+  left: calc(var(--kreska-x, 0%) + var(--kreska-szer, 58%));
+  right: auto;
+}
+
+/* Każda sekcja tnie się inaczej. */
+.arkusz--teza {
+  --kreska-szer: 54%;
+  --kreska-x: 0%;
+}
+.arkusz--reguly {
+  --kreska-szer: 31%;
+  --kreska-x: 69%;
+}
+.arkusz--akta {
+  --kreska-szer: 44%;
+  --kreska-x: 14%;
+}
+.arkusz--tunel {
+  --kreska-szer: 67%;
+  --kreska-x: 23%;
+}
+.arkusz--margines {
+  --kreska-szer: 37%;
+  --kreska-x: 0%;
+}
+.arkusz--proba {
+  --kreska-szer: 52%;
+  --kreska-x: 41%;
+}
+.arkusz--maszyna {
+  --kreska-szer: 26%;
+  --kreska-x: 74%;
+}
+.cta {
+  --kreska-szer: 61%;
+  --kreska-x: 17%;
 }
 
 /* Ciepłe ekrany — rytm arkusza, nie dekoracja. */
 .arkusz--tunel,
 .arkusz--proba,
 .cta {
-  background: var(--bg-warm);
+  background-color: var(--bg-warm);
 }
 
 /* Sekcja reguł siedzi na głównym kolorze — papierze, nie na kremie. */
 .arkusz--reguly {
-  background: var(--bg-paper);
+  background-color: var(--bg-paper);
 }
 
 /* Ciemniejszy papier powtórzony w dwóch miejscach — ten sam ton co hero. */
 .arkusz--margines,
 .arkusz--maszyna {
-  background: var(--papier-ciemny);
+  background-color: var(--papier-ciemny);
 }
 
 /* Sekcja „Margines" ma naprawdę margines: treść odsunięta od lewej,
@@ -614,33 +661,6 @@ h2 {
   color: var(--ink-dim);
   text-align: center;
   background: var(--bg-paper);
-}
-
-/* ---- Pasek nawigacyjny — cienki pomarańczowy pasek w dół ---- */
-.pasek {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  display: block;
-  width: 72px;
-  height: clamp(150px, 26svh, 240px);
-  color: var(--pomarancz);
-  opacity: 0.85;
-  transition: opacity 0.2s ease;
-  -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
-}
-
-.pasek svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.pasek:hover,
-.pasek:focus-visible {
-  opacity: 1;
 }
 
 /* ---- DESKTOP: kolumna treści + lewy margines ---- */
@@ -1027,7 +1047,7 @@ h2 {
   height: 42vmin;
   top: 6%;
   left: 4%;
-  background: radial-gradient(circle at 38% 34%, rgba(255, 87, 34, 0.38), rgba(255, 87, 34, 0) 74%);
+  background: rgba(255, 87, 34, 0.26);
   animation-duration: 7.5s, 12s, 6.5s;
   animation-delay: -2s, -5s, -1s;
 }
@@ -1037,7 +1057,7 @@ h2 {
   height: 34vmin;
   bottom: 4%;
   right: 6%;
-  background: radial-gradient(circle at 60% 40%, rgba(253, 135, 97, 0.42), rgba(253, 135, 97, 0) 76%);
+  background: rgba(253, 135, 97, 0.3);
   animation-duration: 9s, 13.5s, 5s;
   animation-delay: -6s, -11s, -3s;
 }
@@ -1047,7 +1067,7 @@ h2 {
   height: 26vmin;
   top: 18%;
   right: 20%;
-  background: radial-gradient(circle at 45% 50%, rgba(186, 69, 32, 0.38), rgba(186, 69, 32, 0) 74%);
+  background: rgba(186, 69, 32, 0.26);
   animation-duration: 6s, 9.5s, 7s;
   animation-delay: -9s, -2s, -7s;
 }
@@ -1057,7 +1077,7 @@ h2 {
   height: 20vmin;
   top: 52%;
   left: 16%;
-  background: radial-gradient(circle at 50% 40%, rgba(252, 176, 150, 0.44), rgba(252, 176, 150, 0) 76%);
+  background: rgba(252, 176, 150, 0.3);
   animation-duration: 8s, 10.5s, 5.5s;
   animation-delay: -4s, -8s, -2s;
 }
@@ -1067,7 +1087,7 @@ h2 {
   height: 15vmin;
   top: 12%;
   right: 34%;
-  background: radial-gradient(circle at 40% 60%, rgba(186, 69, 32, 0.38), rgba(186, 69, 32, 0) 76%);
+  background: rgba(186, 69, 32, 0.22);
   animation-duration: 5.5s, 8.5s, 4.5s;
   animation-delay: -7s, -3s, -5s;
 }

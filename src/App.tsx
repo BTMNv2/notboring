@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import './styles.css'
 import { Tunel } from './components/Tunel'
+import { Nitka } from './components/Nitka'
 import { usePrefersReducedMotion } from './lib/hooks'
 import { useLenis } from './lib/useLenis'
 
@@ -108,6 +109,8 @@ export default function App() {
         </ul>
       </nav>
 
+      <Nitka />
+
       <main className="layer">
         <section className="hero" aria-labelledby="hero-title" ref={heroRef}>
           <div className="hero__warstwa">
@@ -136,26 +139,6 @@ export default function App() {
 
           </div>
 
-          <a
-            className="pasek"
-            href="#teza"
-            aria-label="Przejdź do sekcji Teza"
-            onClick={(e) => {
-              e.preventDefault()
-              const cel = document.getElementById('teza')
-              if (cel) window.scrollTo({ top: cel.getBoundingClientRect().top + window.scrollY, behavior: 'smooth' })
-            }}
-          >
-            <svg viewBox="0 0 72 240" fill="none" aria-hidden focusable="false">
-              <path
-                d="M36 0 V 34 H 12 V 88 H 58 V 132 H 24 V 180 H 47 V 240"
-                stroke="var(--pomarancz)"
-                strokeWidth="5"
-                strokeLinejoin="miter"
-                strokeLinecap="butt"
-              />
-            </svg>
-          </a>
         </section>
 
         <section

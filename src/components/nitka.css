@@ -1,0 +1,12 @@
+/* Nitka — cienka pomarańczowa nić biegnąca przez całą stronę. */
+
+.nitka {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  /* Ponad treścią, żeby było ją widać na każdej sekcji. */
+  z-index: 11;
+  pointer-events: none;
+  overflow: visible;
+}
