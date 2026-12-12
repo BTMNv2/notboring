@@ -35,6 +35,16 @@ export interface Brief {
   adresat: string
   prawda: string
   trudnosc: string
+  /** Próg kreatywności: łatwy 45, średni 52, trudny 60. */
+  progKreatywnosci: number
+  /** Kafelki niosące „jedną prawdę" briefu — bez nich kreatywność = 0. */
+  rdzen: string[]
+  /** Kafelki wskazujące, dla kogo jest oferta. */
+  adresaci: string[]
+  /** Pary słów, które widziałem w co drugiej kampanii w tej kategorii. */
+  utartePary: [string, string][]
+  /** Pary rzadkie i sensowne — to jest świeżość. */
+  swiezePary: [string, string][]
   kafelki: Kafelek[]
 }
 
@@ -63,6 +73,18 @@ export const BRIEFY: Brief[] = [
     adresat: 'ludzie z okolicy, którzy kupują chleb codziennie',
     prawda: 'Zakwas robi się 18 godzin. Nie da się tego przyspieszyć.',
     trudnosc: 'łatwy',
+    progKreatywnosci: 45,
+    rdzen: ['p2', 'p3'],
+    adresaci: ['p4', 'p7'],
+    utartePary: [
+      ['p12', 'p1'],
+      ['p15', 'p1'],
+      ['p11', 'p17'],
+    ],
+    swiezePary: [
+      ['p3', 'p4'],
+      ['p2', 'p8'],
+    ],
     kafelki: [
       k('p1', 'chleb', 'konkret', 'rzeczownik', { kon: 5 }),
       k('p2', 'na zakwasie', 'konkret', 'rzeczownik', { kon: 12 }),
@@ -96,6 +118,18 @@ export const BRIEFY: Brief[] = [
     adresat: 'osoby po skręceniu lub operacji kolana',
     prawda: 'Pierwsza wizyta to badanie i plan, nie masaż.',
     trudnosc: 'średni',
+    progKreatywnosci: 52,
+    rdzen: ['f2', 'f5'],
+    adresaci: ['f2', 'f8'],
+    utartePary: [
+      ['f11', 'f12'],
+      ['f12', 'f16'],
+      ['f13', 'f11'],
+    ],
+    swiezePary: [
+      ['f5', 'f3'],
+      ['f8', 'f4'],
+    ],
     kafelki: [
       k('f1', 'fizjoterapia', 'konkret', 'rzeczownik', { kon: 6 }),
       k('f2', 'po urazie kolana', 'konkret', 'adresat', { kon: 14 }),
@@ -128,6 +162,18 @@ export const BRIEFY: Brief[] = [
     adresat: 'firmy, które muszą przeszkolić pracowników',
     prawda: 'Szkolenie trwa 2 godziny i kończy się certyfikatem. Nic więcej.',
     trudnosc: 'trudny',
+    progKreatywnosci: 60,
+    rdzen: ['b3', 'b4'],
+    adresaci: ['b6', 'b5'],
+    utartePary: [
+      ['b11', 'b13'],
+      ['b12', 'b14'],
+      ['b19', 'b20'],
+    ],
+    swiezePary: [
+      ['b3', 'b6'],
+      ['b4', 'b7'],
+    ],
     kafelki: [
       k('b1', 'szkolenie BHP', 'konkret', 'rzeczownik', { kon: 8 }),
       k('b2', 'online', 'konkret', 'rzeczownik', { kon: 8 }),

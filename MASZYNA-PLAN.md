@@ -100,3 +100,51 @@ Sekcja „Maszyna" na stronie głównej linkuje do podstrony (`./maszyna/`).
 
 Pliki: `maszyna/index.html`, `src/maszyna/main.tsx`, `src/maszyna/dane.ts`,
 `src/maszyna/ocena.ts`, `src/components/Maszyna.tsx`, `src/components/maszyna.css`.
+
+## Kreatywność: definicja i pomiar (wdrożone 2026-12-12)
+
+**Definicja:** kreatywność = **nowość × trafność** (nie suma). Nowość bez trafności
+to dziwność, trafność bez nowości to szablon — oba dają zero.
+
+```
+Kreatywność = round(Nowość × Trafność / 100)
+```
+
+### Nowość (0–100)
+- baza **20**
+- **+25** za każdą świeżą parę słów z danych briefu (max +50)
+- **−15** za każdą utartą parę z danych briefu
+- **+20** gdy użyto słów z ≥3 rodzin (liczba / miejsce / adresat / czasownik / rzeczownik), +8 przy dwóch
+- **+10** gdy długość 5–8 słów, **+10** gdy jest liczba lub miejsce
+
+### Trafność (0–100)
+- **0** — brak kafelka z rdzenia briefu (jedna prawda)
+- **45** — jeden kafelek rdzenia, **70** — dwa i więcej
+- **+30** — wskazany adresat
+
+### Progi kreatywności (decyzja właściciela)
+| Poziom | Brief | Próg |
+|---|---|---|
+| łatwy | piekarnia | **45** |
+| średni | fizjoterapia | **52** |
+| trudny | szkolenie BHP | **60** |
+
+### Kalibracja (pomiar na działającej grze)
+
+| Przypadek | Kreatywność | Próg | Wynik |
+|---|---|---|---|
+| Brief 1 — dobry (5 kafelków, świeża para, adresat) | 85 | 45 | wygrana |
+| Brief 1 — bez świeżej pary | 35 | 45 | przegrana |
+| Brief 1 — utarta para (tradycyjna + chleb) | 0 | 45 | przegrana |
+| Brief 2 — dobry | 85 | 52 | wygrana |
+| Brief 2 — bez świeżej pary | 38 | 52 | przegrana |
+| Brief 3 — dobry | 64 | 60 | wygrana (ciasno, o to chodzi) |
+| Brief 3 — bez świeżej pary | 23 | 60 | przegrana |
+
+### Werdykty dodane
+- „Świeże, ale nie o tym" (wysoka nowość, niska trafność)
+- „Poprawne, ale przewidywalne" (wysoka trafność, niska nowość)
+- „Ani to o tym, ani to świeże"
+
+W wyniku jest blok **„Co zobaczył redaktor"**: świeże pary, utarte pary, rodziny
+słów, rdzeń briefu i adresat — gracz widzi, za co dokładnie dostał punkty.

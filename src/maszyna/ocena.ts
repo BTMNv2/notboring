@@ -1,10 +1,12 @@
-import type { Brief, Kafelek } from './dane'
+import type { Brief, Kafelek, Rola } from './dane'
 
 /**
  * OCENA — deterministyczna rubryka maszyny.
  *
- * Wszystko liczone z użytych kafelków i wzorców w zdaniu: te same słowa
- * w tej samej kolejności zawsze dają ten sam wynik. Żadnych losowań.
+ * Cztery miary mechaniczne (szablon, slop, konkret, klarowność) plus
+ * kreatywność liczona jako NOWOŚĆ × TRAFNOŚĆ. Mnożenie jest celowe:
+ * dziwne bez sensu i poprawne bez polotu dają zero, a nie połowę punktów.
+ * Wszystko liczone z użytych kafelków — te same słowa zawsze dają ten sam wynik.
  */
 
 export interface Wzorzec {
@@ -18,14 +20,27 @@ export interface Adnotacja {
   typ: 'szablon' | 'slop' | 'konkret' | 'neutral'
 }
 
+export interface Redaktor {
+  swieze: string[]
+  utarte: string[]
+  rodziny: string[]
+  rdzenTrafiony: number
+  adresat: boolean
+}
+
 export interface Ocena {
   szablon: number
   slop: number
   konkret: number
   klarownosc: boolean
+  nowosc: number
+  trafnosc: number
+  kreatywnosc: number
+  progKreatywnosci: number
   wygrana: boolean
   adnotacje: Adnotacja[]
   wzorce: Wzorzec[]
+  redaktor: Redaktor
   werdykt: string
   komentarz: string
   podpowiedz: string
@@ -33,6 +48,18 @@ export interface Ocena {
 
 const clamp = (v: number) => Math.max(0, Math.min(100, Math.round(v)))
 const suma = (v: number[]) => v.reduce((a, b) => a + b, 0)
+
+const RODZINY: Rola[] = ['liczba', 'miejsce', 'adresat', 'czasownik', 'rzeczownik']
+
+function rodzinaRoli(rola: Rola): string {
+  if (rola === 'liczba') return 'liczba'
+  if (rola === 'miejsce') return 'miejsce'
+  if (rola === 'adresat') return 'adresat'
+  if (rola === 'czasownik') return 'czasownik'
+  if (rola === 'rzeczownik') return 'rzeczownik'
+  if (rola === 'przymiotnik') return 'przymiotnik'
+  return 'spojnik'
+}
 
 function wykryjWzorce(tekst: string, kafelki: Kafelek[]): Wzorzec[] {
   const t = tekst.toLowerCase()
@@ -45,7 +72,6 @@ function wykryjWzorce(tekst: string, kafelki: Kafelek[]): Wzorzec[] {
     wzorce.push({ nazwa: 'Superlatyw bez dowodu', punkty: 16, rodzaj: 'szablon' })
   }
 
-  // trzy przymiotniki pod rząd — klasyczny „potrójny ozdobnik"
   let seria = 0
   for (const kafelek of kafelki) {
     seria = kafelek.rola === 'przymiotnik' ? seria + 1 : 0
@@ -55,7 +81,7 @@ function wykryjWzorce(tekst: string, kafelki: Kafelek[]): Wzorzec[] {
     }
   }
 
-  if (/w dzisiejsz|w dzisiejszym/.test(t)) {
+  if (/w dzisiejsz/.test(t)) {
     wzorce.push({ nazwa: '„W dzisiejszych czasach…" — wstęp, który nic nie mówi', punkty: 20, rodzaj: 'slop' })
   }
   if (/nie tylko/.test(t)) {
@@ -71,13 +97,53 @@ function wykryjWzorce(tekst: string, kafelki: Kafelek[]): Wzorzec[] {
   return wzorce
 }
 
+function paraJest(wybrane: Kafelek[], para: [string, string]): boolean {
+  const ids = new Set(wybrane.map((k) => k.id))
+  return ids.has(para[0]) && ids.has(para[1])
+}
+
+function opisPary(brief: Brief, para: [string, string]): string {
+  const a = brief.kafelki.find((k) => k.id === para[0])?.slowo ?? para[0]
+  const b = brief.kafelki.find((k) => k.id === para[1])?.slowo ?? para[1]
+  return `${a} + ${b}`
+}
+
+function policzNowosc(wybrane: Kafelek[], swieze: string[], utarte: string[], rodziny: string[]): number {
+  // Baza jest niska celowo: świeżość trzeba zbudować parą słów, a nie samą poprawnością.
+  let punkty = 20
+
+  punkty += Math.min(50, swieze.length * 25)
+  punkty -= utarte.length * 15
+
+  if (rodziny.length >= 3) punkty += 20
+  else if (rodziny.length === 2) punkty += 8
+
+  if (wybrane.length >= 5 && wybrane.length <= 8) punkty += 10
+  if (wybrane.some((k) => k.rola === 'liczba' || k.rola === 'miejsce')) punkty += 10
+
+  return clamp(punkty)
+}
+
+function policzTrafnosc(brief: Brief, wybrane: Kafelek[]): { punkty: number; rdzen: number; adresat: boolean } {
+  const ids = new Set(wybrane.map((k) => k.id))
+  const rdzen = brief.rdzen.filter((id) => ids.has(id)).length
+  const adresat = brief.adresaci.some((id) => ids.has(id))
+
+  let punkty = rdzen === 0 ? 0 : rdzen === 1 ? 45 : 70
+  if (adresat) punkty += 30
+
+  return { punkty: clamp(punkty), rdzen, adresat }
+}
+
 export function ocen(brief: Brief, wybrane: Kafelek[]): Ocena {
   const tekst = wybrane.map((k) => k.slowo).join(' ')
   const wzorce = wykryjWzorce(tekst, wybrane)
 
-  const punktySzablon = suma(wybrane.map((k) => k.wagaSzablon ?? 0)) +
+  const punktySzablon =
+    suma(wybrane.map((k) => k.wagaSzablon ?? 0)) +
     suma(wzorce.filter((w) => w.rodzaj === 'szablon').map((w) => w.punkty))
-  const punktySlop = suma(wybrane.map((k) => k.wagaSlop ?? 0)) +
+  const punktySlop =
+    suma(wybrane.map((k) => k.wagaSlop ?? 0)) +
     suma(wzorce.filter((w) => w.rodzaj === 'slop').map((w) => w.punkty))
 
   const bonusyKonkret =
@@ -96,7 +162,21 @@ export function ocen(brief: Brief, wybrane: Kafelek[]): Ocena {
   const maSlop = wybrane.some((k) => k.typ === 'slop')
   const klarownosc = liczbaSlow >= 3 && liczbaSlow <= 12 && maCzasownik && maKonkret && !maSlop
 
-  const wygrana = szablon <= 30 && slop <= 30 && konkret >= 45 && klarownosc
+  // --- kreatywność: nowość × trafność ---
+  const swieze = brief.swiezePary.filter((para) => paraJest(wybrane, para)).map((para) => opisPary(brief, para))
+  const utarte = brief.utartePary.filter((para) => paraJest(wybrane, para)).map((para) => opisPary(brief, para))
+  const rodziny = [...new Set(wybrane.map((k) => rodzinaRoli(k.rola)))].filter((r) => RODZINY.some((x) => rodzinaRoli(x) === r))
+
+  const nowosc = policzNowosc(wybrane, swieze, utarte, rodziny)
+  const trafnoscWynik = policzTrafnosc(brief, wybrane)
+  const kreatywnosc = clamp((nowosc * trafnoscWynik.punkty) / 100)
+
+  const wygrana =
+    szablon <= 30 &&
+    slop <= 30 &&
+    konkret >= 45 &&
+    klarownosc &&
+    kreatywnosc >= brief.progKreatywnosci
 
   const adnotacje: Adnotacja[] = wybrane.map((kafelek) => ({ kafelek, typ: kafelek.typ }))
 
@@ -105,21 +185,58 @@ export function ocen(brief: Brief, wybrane: Kafelek[]): Ocena {
     slop,
     konkret,
     klarownosc,
+    nowosc,
+    trafnosc: trafnoscWynik.punkty,
+    kreatywnosc,
+    progKreatywnosci: brief.progKreatywnosci,
     wygrana,
     adnotacje,
     wzorce,
-    werdykt: werdyktDla(wygrana, szablon, slop, klarownosc),
-    komentarz: komentarzDla(wygrana, szablon, slop, konkret, klarownosc, liczbaSlow, maCzasownik),
+    redaktor: {
+      swieze,
+      utarte,
+      rodziny: [...new Set(rodziny)].map(nazwaRodziny),
+      rdzenTrafiony: trafnoscWynik.rdzen,
+      adresat: trafnoscWynik.adresat,
+    },
+    werdykt: werdyktDla(wygrana, szablon, slop, klarownosc, kreatywnosc, brief.progKreatywnosci, nowosc, trafnoscWynik.punkty),
+    komentarz: komentarzDla(wygrana, szablon, slop, konkret, klarownosc, kreatywnosc, brief.progKreatywnosci, nowosc, trafnoscWynik.punkty, liczbaSlow, maCzasownik),
     podpowiedz: podpowiedzDla(brief, wybrane),
   }
 }
 
-function werdyktDla(wygrana: boolean, szablon: number, slop: number, klarownosc: boolean): string {
-  if (wygrana) return 'To nie brzmi jak nagłówek. Dobrze.'
+function nazwaRodziny(rodzina: string): string {
+  const nazwy: Record<string, string> = {
+    liczba: 'liczba',
+    miejsce: 'miejsce',
+    adresat: 'adresat',
+    czasownik: 'czasownik',
+    rzeczownik: 'rzeczownik',
+    przymiotnik: 'przymiotnik',
+    spojnik: 'spójnik',
+  }
+  return nazwy[rodzina] ?? rodzina
+}
+
+function werdyktDla(
+  wygrana: boolean,
+  szablon: number,
+  slop: number,
+  klarownosc: boolean,
+  kreatywnosc: number,
+  prog: number,
+  nowosc: number,
+  trafnosc: number
+): string {
+  if (wygrana) return 'To nie brzmi jak nagłówek. I nie brzmi jak niczyj inny.'
   if (!klarownosc) return 'Maszyna nie wie, o co chodzi. To nie jest jeszcze nagłówek.'
   if (slop > 45) return 'To brzmi jak tekst, który napisało AI i nikt nie przeczytał do końca.'
-  if (szablon <= 45) return 'Prawie. Zostały dwa słowa, które nic nie wnoszą.'
-  return 'To jest nagłówek. Dosłownie: taki sam jak tysiąc innych.'
+  if (szablon > 45) return 'To jest nagłówek. Dosłownie: taki sam jak tysiąc innych.'
+  if (trafnosc < 45 && nowosc >= 45) return 'Świeże, ale nie o tym. Maszyna nie wie, czego dotyczy to zdanie.'
+  if (nowosc < 45 && trafnosc >= 45) return 'Poprawne, ale przewidywalne. Nikt się nie zatrzyma.'
+  if (nowosc < 45 && trafnosc < 45) return 'Ani to o tym, ani to świeże. Maszyna nie ma tu czego oceniać.'
+  if (kreatywnosc < prog) return 'Jest pomysł, ale jeszcze nie na tym poziomie trudności.'
+  return 'Blisko. Jeszcze jedno słowo do wyrzucenia.'
 }
 
 function komentarzDla(
@@ -128,11 +245,15 @@ function komentarzDla(
   slop: number,
   konkret: number,
   klarownosc: boolean,
+  kreatywnosc: number,
+  prog: number,
+  nowosc: number,
+  trafnosc: number,
   liczbaSlow: number,
   maCzasownik: boolean
 ): string {
   if (wygrana) {
-    return 'Zdanie mówi, co jest, dla kogo i co z tego wynika — bez ozdabiania. Dokładnie tak wygląda nagłówek, którego nikt nie nazwie „nagłówkiem".'
+    return 'Zdanie mówi, co jest, dla kogo i co z tego wynika — a przy tym łączy rzeczy, których konkurencja nie łączy. To jest ta różnica: nie dziwność, tylko świeżość, która ma sens.'
   }
   if (!klarownosc) {
     if (!maCzasownik) return 'Brakuje czasownika. Nagłówek bez orzeczenia to plakat, nie zdanie — czytelnik nie wie, kto co robi.'
@@ -144,12 +265,21 @@ function komentarzDla(
     return 'Frazy w rodzaju „w dzisiejszych czasach" albo „kompleksowe rozwiązania" są tak zużyte, że czytelnik ich nie widzi — i Ciebie też nie. Wytnij je i powiedz to samo jednym zdaniem.'
   }
   if (szablon > 45) {
-    return 'Masz tu słowa, które mogłaby napisać każda firma w tej kategorii: innowacyjny, najlepszy, dla każdego. One nie kłamią — one nic nie mówią. Zostaw to, czego konkurencja nie może skopiować.'
+    return 'Masz tu słowa, które mogłaby napisać każda firma w tej kategorii: innowacyjny, najlepszy, dla każdego. One nie kłamią — one nic nie mówią.'
+  }
+  if (trafnosc < 45) {
+    return 'Zdanie jest świeże, ale nie trafia w prawdę tego briefu. Kreatywność to nowość razy trafność — bez drugiego składnika zostaje dziwność.'
+  }
+  if (nowosc < 45) {
+    return 'Wszystko jest poprawne i wszystko jest przewidywalne. Zamień jedną utartą parę słów na coś, czego w tej kategorii się nie mówi.'
   }
   if (konkret < 45) {
     return 'Kierunek jest dobry, ale konkretu za mało. Jedna liczba albo jedno miejsce robi więcej niż trzy przymiotniki.'
   }
-  return 'Blisko. Zmniejsz jeszcze wskaźnik szablonu — wystarczy wyrzucić jedno ozdobne słowo, a wynik wejdzie w normę.'
+  if (kreatywnosc < prog) {
+    return `Kreatywność ${kreatywnosc}/100 przy progu ${prog} dla tego poziomu. Dodaj jedną świeżą parę słów albo traf w rdzeń briefu mocniej.`
+  }
+  return 'Blisko. Zmniejsz wskaźnik szablonu — wystarczy wyrzucić jedno ozdobne słowo.'
 }
 
 function podpowiedzDla(brief: Brief, wybrane: Kafelek[]): string {

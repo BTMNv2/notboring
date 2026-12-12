@@ -207,6 +207,7 @@ export function Maszyna() {
                 <li><strong>AI-slop</strong> — frazy typowe dla masowego tekstu („w dzisiejszych czasach", „kompleksowe rozwiązania"). Cel: ≤ 30.</li>
                 <li><strong>Konkret</strong> — liczba, miejsce, czas, adresat. Cel: ≥ 45.</li>
                 <li><strong>Klarowność</strong> — 3–12 słów, czasownik, konkret, bez frazy slopowej.</li>
+                <li><strong>Kreatywność</strong> — nowość × trafność. Nowość: świeże pary słów, różne rodziny, rytm. Trafność: rdzeń briefu i adresat. Cel zależy od poziomu: łatwy 45, średni 52, trudny 60.</li>
               </ul>
             </div>
           )}
@@ -220,7 +221,12 @@ export function Maszyna() {
               <Meter nazwa="Szablon" wartosc={ocena.szablon} cel="≤ 30" odwrotnie />
               <Meter nazwa="AI-slop" wartosc={ocena.slop} cel="≤ 30" odwrotnie />
               <Meter nazwa="Konkret" wartosc={ocena.konkret} cel="≥ 45" />
+              <Meter nazwa="Kreatywność" wartosc={ocena.kreatywnosc} cel={`≥ ${ocena.progKreatywnosci}`} />
             </div>
+
+            <p className="maszyna__wzor">
+              kreatywność = nowość {ocena.nowosc} × trafność {ocena.trafnosc} / 100 = <strong>{ocena.kreatywnosc}</strong>
+            </p>
 
             <p className={`maszyna__klarownosc${ocena.klarownosc ? ' maszyna__klarownosc--ok' : ''}`}>
               Klarowność: {ocena.klarownosc ? 'zdanie przechodzi' : 'zdanie nie przechodzi'}
@@ -242,6 +248,25 @@ export function Maszyna() {
                 <li><span className="adn adn--szablon">szablon</span> — słowo, które nie wnosi nic nowego</li>
                 <li><span className="adn adn--slop">slop</span> — fraza, która brzmi jak masowo generowany tekst</li>
                 <li><span className="adn adn--konkret">konkret</span> — liczba, miejsce, czas, adresat</li>
+              </ul>
+            </div>
+
+            <div className="maszyna__redaktor">
+              <h3>Co zobaczył redaktor</h3>
+              <ul>
+                {ocena.redaktor.swieze.length > 0 ? (
+                  <li>Świeże pary: {ocena.redaktor.swieze.join(', ')}</li>
+                ) : (
+                  <li>Żadnej świeżej pary — wszystko, co tu jest, ktoś już powiedział.</li>
+                )}
+                {ocena.redaktor.utarte.length > 0 && (
+                  <li>Utarte pary: {ocena.redaktor.utarte.join(', ')}</li>
+                )}
+                <li>Rodziny słów: {ocena.redaktor.rodziny.join(', ') || 'brak'}</li>
+                <li>
+                  Rdzeń briefu: {ocena.redaktor.rdzenTrafiony} z {brief.rdzen.length}
+                  {ocena.redaktor.adresat ? ', adresat wskazany' : ', brak adresata'}
+                </li>
               </ul>
             </div>
 
@@ -283,6 +308,11 @@ export function Maszyna() {
               Trzy briefy, trzy nagłówki, które nie brzmią jak nagłówki. Wszystkie
               mają jedną wspólną cechę: mówią rzecz, której nie da się powiedzieć
               o konkurencji.
+            </p>
+            <p>
+              Kreatywność nie jest osobną umiejętnością obok trafności — to ich
+              iloczyn. Nowość bez sensu to dziwność, sens bez nowości to szablon.
+              Maszyna liczy jedno i drugie, a nie ich sumę.
             </p>
             <p>
               Schemat nie bierze się z braku talentu. Bierze się z pośpiechu:

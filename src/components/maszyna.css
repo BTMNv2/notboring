@@ -462,3 +462,28 @@
     transition: none;
   }
 }
+
+
+/* ---- kreatywność i redaktor ---- */
+.maszyna__wzor {
+  font-size: 0.85rem;
+  color: var(--ink-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.maszyna__wzor strong {
+  color: var(--ink);
+}
+
+.maszyna__redaktor ul {
+  margin: 0.3rem 0 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.maszyna__redaktor li::marker {
+  color: var(--pomarancz-ciemny);
+}
