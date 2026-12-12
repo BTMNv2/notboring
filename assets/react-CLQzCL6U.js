@@ -1,4 +1,4 @@
-import{r as yc}from"./r3f-Bn1Rgkqv.js";var hi={exports:{}},ve={},yi={exports:{}},gi={};/**
+import{r as yc}from"./r3f-LgaPBFVe.js";var hi={exports:{}},ve={},yi={exports:{}},gi={};/**
  * @license React
  * scheduler.production.min.js
  *
