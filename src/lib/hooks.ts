@@ -77,16 +77,3 @@ export function usePrefersReducedMotion() {
 }
 
 /** Czy urządzenie wygląda na słabe (brak WebGL2 / mała pamięć). */
-export function useSupportsWebGL() {
-  const [ok, setOk] = useState(true)
-  useEffect(() => {
-    try {
-      const c = document.createElement('canvas')
-      const gl = c.getContext('webgl2') || c.getContext('webgl')
-      setOk(Boolean(gl))
-    } catch {
-      setOk(false)
-    }
-  }, [])
-  return ok
-}

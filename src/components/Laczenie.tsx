@@ -24,6 +24,7 @@ export type Ksztalt =
   | 'karb'
   | 'luk-wklesly'
   | 'szew'
+  | 'skos-gory'
 
 const SCIEZKI: Record<Ksztalt, string> = {
   // Stopniowane przesunięcie arkuszy
@@ -40,6 +41,8 @@ const SCIEZKI: Record<Ksztalt, string> = {
   'luk-wklesly': 'M0 100 C300 -20 700 -20 1000 100',
   // Szew: skos z pomarańczową nicią
   szew: 'M0 0 L1000 100',
+  // Skośna krawędź hero — linia leży nad górną krawędzią sekcji (y < 0)
+  'skos-gory': 'M0 0 L1000 -100',
 }
 
 /** Kształt obszaru, który ma dostać kolor sekcji wyżej. */

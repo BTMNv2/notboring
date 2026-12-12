@@ -121,12 +121,12 @@ export default function App() {
           <div className="hero__papier" aria-hidden />
 
           {/* Warstwa 1 — miękkie pomarańczowe plamy, mogą wypływać pod sekcję */}
-          <div className="hero__slime" aria-hidden>
-            <span className="slime slime--1" />
-            <span className="slime slime--2" />
-            <span className="slime slime--3" />
-            <span className="slime slime--4" />
-            <span className="slime slime--5" />
+          <div className="hero__plamy" aria-hidden>
+            <span className="plama plama--1" />
+            <span className="plama plama--2" />
+            <span className="plama plama--3" />
+            <span className="plama plama--4" />
+            <span className="plama plama--5" />
           </div>
 
           {/* Warstwa 2 — ziarno papieru nad plamami (dociska je do faktury) */}
@@ -156,6 +156,8 @@ export default function App() {
           className="arkusz arkusz--teza arkusz--ciezki"
           aria-labelledby="teza-tytul"
         >
+          {/* Linia skosu hero — po zmianie na bazowy papier krawędź potrzebuje konturu */}
+          <Laczenie ksztalt="skos-gory" />
           <div className="arkusz__siatka">
             <header className="arkusz__naglowek">
               <h2 id="teza-tytul">Po co <span className="litera">k</span>olejna strona</h2>
