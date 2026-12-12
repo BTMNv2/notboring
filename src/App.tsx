@@ -137,25 +137,23 @@ export default function App() {
           </div>
 
           <a
-            className="dalej"
+            className="pasek"
             href="#teza"
+            aria-label="Przejdź do sekcji Teza"
             onClick={(e) => {
               e.preventDefault()
               const cel = document.getElementById('teza')
               if (cel) window.scrollTo({ top: cel.getBoundingClientRect().top + window.scrollY, behavior: 'smooth' })
             }}
           >
-            <span className="dalej__slowo">dalej</span>
-            <svg className="dalej__linia" viewBox="0 0 120 320" fill="none" aria-hidden focusable="false">
+            <svg viewBox="0 0 72 240" fill="none" aria-hidden focusable="false">
               <path
-                className="dalej__sciezka"
-                d="M60 0 C60 42 26 58 38 98 C50 138 92 148 76 190 C60 232 26 252 44 300"
-                stroke="currentColor"
-                strokeWidth="1.25"
-                strokeLinecap="round"
-                strokeDasharray="5 7"
+                d="M36 0 V 34 H 12 V 88 H 58 V 132 H 24 V 180 H 47 V 240"
+                stroke="var(--pomarancz)"
+                strokeWidth="5"
+                strokeLinejoin="miter"
+                strokeLinecap="butt"
               />
-              <circle cx="44" cy="304" r="2.5" fill="var(--pomarancz)" />
             </svg>
           </a>
         </section>
@@ -174,7 +172,7 @@ export default function App() {
               <p>
                 Przez dwadzieścia lat oglądałem ten sam slajd: logo w lewym rogu,
                 czcionka bezpieczna, zdanie, które nic nie mówi. W branży nazywa
-                się to profesjonalizmem. Ja nazywam to <span className="akcent">ostrożnością</span> doprowadzoną
+                się to <span className="akcent">profesjonalizmem</span>. Ja nazywam to ostrożnością doprowadzoną
                 do nieobecności.
               </p>
               <p>
@@ -209,16 +207,16 @@ export default function App() {
               </p>
 
               <p>
-                Zostaw w spokoju slajd numer czternaście. Synergia, omnichannel,
+                Zostaw w spokoju slajd numer czternaście. <span className="akcent">Synergia</span>, omnichannel,
                 holistyczne podejście do ekosystemu doświadczeń, big idea, insight,
                 storytelling, purpose, customer journey. Każde z tych słów da się
                 zastąpić zwykłym zdaniem, które ktoś zrozumie za pierwszym razem.
                 Slajd nie dlatego nie przekonywał, że był brzydki — nie przekonywał,
-                bo po przeczytaniu go do końca nikt nie wiedział, co zrobić w poniedziałek.
+                bo po przeczytaniu go do końca nikt nie wiedział, co zrobić w <span className="akcent">poniedziałek</span>.
               </p>
 
               <p>
-                <span className="akcent">AI</span> jest narzędziem, nie dyrektorem kreatywnym. Większość ludzi
+                AI jest narzędziem, nie <span className="akcent">dyrektorem</span> kreatywnym. Większość ludzi
                 w marketingu, których znam, pyta model, co ma zrobić — i potem to
                 robi. Ja pytam go o wykonanie rzeczy, które sam wymyśliłem.
                 Model napisze szybciej, ale nie wie, co chce powiedzieć twoja firma,
@@ -298,8 +296,8 @@ export default function App() {
 
             <div className="arkusz__tresc">
               <p>
-                Notatki, które nie zmieściły się w <span className="akcent">manifeście</span>. Jedna na tydzień,
-                czasem rzadziej.
+                Notatki, które nie zmieściły się w manifeście. Jedna na tydzień,
+                czasem <span className="akcent">rzadziej</span>.
               </p>
 
               <ul className="margines__lista">
