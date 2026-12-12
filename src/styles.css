@@ -54,6 +54,11 @@
   /* Typografia */
   --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
+  /* ---- Łączenia sekcji (każde inne) ---- */
+  --laczenie-wysokosc: clamp(48px, 6vw, 96px);
+  --laczenie-krok: clamp(24px, 3.5vw, 56px);
+  --laczenie-linia: rgba(26, 26, 26, 0.22);
+
   --gutter: clamp(1.25rem, 5vw, 4rem);
   --maxw: 1400px;
   --pad-x: clamp(1.25rem, 4vw, 3.5rem);
@@ -70,6 +75,9 @@
 }
 
 html {
+  /* clip zamiast hidden: nie psuje position: sticky ani scrolla Lenisa,
+     a ucina 1 px wyciekający z dekoracyjnych plam w hero. */
+  overflow-x: clip;
   background: transparent;
   color: var(--ink);
   font-family: var(--font-body);
@@ -89,7 +97,10 @@ body::before {
   position: fixed;
   inset: 0;
   z-index: -1;
-  background: var(--bg-paper);
+  background-color: var(--bg-paper);
+  background-image: var(--ziarno-papieru);
+  background-size: 160px 160px;
+  background-blend-mode: multiply;
   pointer-events: none;
 }
 
@@ -124,6 +135,13 @@ html.lenis body {
   background-image: var(--ziarno-papieru);
   background-size: 160px 160px;
   background-blend-mode: multiply;
+  /* ŁĄCZENIE 1 — skośne cięcie: dolna krawędź hero opada z prawa na lewo. */
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - var(--laczenie-wysokosc)),
+    0 100%
+  );
 }
 
 .hero__content {
@@ -298,12 +316,49 @@ main {
 
 /* Każda sekcja tnie się inaczej. */
 .arkusz--teza {
-  --kreska-szer: 54%;
-  --kreska-x: 0%;
+  /* ŁĄCZENIE 1 obsługuje hero (skośne cięcie) — ta sekcja nie ma własnej linii. */
+  background-image: var(--ziarno-papieru);
+  background-size: 160px 160px;
+  background-position: 0 0;
+  background-repeat: repeat;
+}
+
+.arkusz--teza::before,
+.arkusz--teza::after {
+  display: none;
 }
 .arkusz--reguly {
-  --kreska-szer: 31%;
-  --kreska-x: 69%;
+  /* ŁĄCZENIE 2 — arkusze przesunięte: linia cięcia schodzi stopniem. */
+  --krok-x: 38%;
+  --krok-y: var(--laczenie-krok);
+  background-color: var(--bg-paper);
+  background-image:
+    linear-gradient(var(--laczenie-linia), var(--laczenie-linia)),
+    linear-gradient(var(--laczenie-linia), var(--laczenie-linia)),
+    linear-gradient(var(--laczenie-linia), var(--laczenie-linia)),
+    var(--ziarno-papieru);
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+  background-size:
+    var(--krok-x) 2px,
+    2px var(--krok-y),
+    calc(100% - var(--krok-x)) 2px,
+    160px 160px;
+  background-position:
+    0 0,
+    var(--krok-x) 0,
+    var(--krok-x) var(--krok-y),
+    0 0;
+  background-blend-mode: multiply;
+}
+
+.arkusz--reguly::before {
+  left: 0;
+  top: 0;
+}
+
+.arkusz--reguly::after {
+  left: calc(100% - 1px);
+  top: var(--krok-y);
 }
 .arkusz--akta {
   --kreska-szer: 44%;
