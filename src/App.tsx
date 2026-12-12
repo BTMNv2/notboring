@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import './styles.css'
 import { Tunel } from './components/Tunel'
-import { useScrollProgress, usePrefersReducedMotion } from './lib/hooks'
+import { usePrefersReducedMotion } from './lib/hooks'
 import { useLenis } from './lib/useLenis'
 
 /**
@@ -18,7 +18,6 @@ const SPIS = [
 ] as const
 
 export default function App() {
-  const progress = useScrollProgress()
   const reducedMotion = usePrefersReducedMotion()
   const heroRef = useRef<HTMLElement>(null)
 
@@ -137,10 +136,28 @@ export default function App() {
 
           </div>
 
-          <div className="scroll-hint" aria-hidden>
-            <span>dalej</span>
-            <span className={progress > 0.02 ? 'scroll-hint__bar' : 'scroll-hint__bar scroll-hint__bar--idle'} />
-          </div>
+          <a
+            className="dalej"
+            href="#teza"
+            onClick={(e) => {
+              e.preventDefault()
+              const cel = document.getElementById('teza')
+              if (cel) window.scrollTo({ top: cel.getBoundingClientRect().top + window.scrollY, behavior: 'smooth' })
+            }}
+          >
+            <span className="dalej__slowo">dalej</span>
+            <svg className="dalej__linia" viewBox="0 0 120 320" fill="none" aria-hidden focusable="false">
+              <path
+                className="dalej__sciezka"
+                d="M60 0 C60 42 26 58 38 98 C50 138 92 148 76 190 C60 232 26 252 44 300"
+                stroke="currentColor"
+                strokeWidth="1.25"
+                strokeLinecap="round"
+                strokeDasharray="5 7"
+              />
+              <circle cx="44" cy="304" r="2.5" fill="var(--pomarancz)" />
+            </svg>
+          </a>
         </section>
 
         <section
@@ -150,7 +167,7 @@ export default function App() {
         >
           <div className="arkusz__siatka">
             <header className="arkusz__naglowek">
-              <h2 id="teza-tytul">Po co kolejna strona</h2>
+              <h2 id="teza-tytul"><span className="litera">P</span>o co kolejna strona</h2>
             </header>
 
             <div className="arkusz__tresc">
@@ -182,7 +199,7 @@ export default function App() {
         >
           <div className="arkusz__siatka">
             <header className="arkusz__naglowek">
-              <h2 id="reguly-tytul">Rzeczy, które powtarzam</h2>
+              <h2 id="reguly-tytul"><span className="litera">R</span>zeczy, które powtarzam</h2>
             </header>
 
             <div className="arkusz__tresc">
@@ -220,7 +237,7 @@ export default function App() {
         >
           <div className="arkusz__siatka">
             <header className="arkusz__naglowek">
-              <h2 id="akta-tytul">Akta</h2>
+              <h2 id="akta-tytul"><span className="litera">A</span>kta</h2>
             </header>
 
             <div className="arkusz__tresc">
@@ -252,10 +269,14 @@ export default function App() {
         >
           <div className="arkusz__siatka tunel__siatka">
             <div className="tunel__tekst">
-              <h2 id="tunel-tytul">Tunel</h2>
-              <p>
-                Korytarz cudzych kampanii. Każda chce, żebyś się zatrzymał.
-                Przewiń do końca — tam <span className="akcent">nic</span> nie ma, i o to chodzi.
+              <h2 id="tunel-tytul"><span className="litera">T</span>unel</h2>
+              <p className="tunel__napis">
+                <span>Korytarz cudzych kampanii.</span>
+                <span>Każda chce, żebyś się</span>
+                <span>zatrzymał.</span>
+                <span>Przewiń do końca —</span>
+                <span>tam <span className="akcent">nic</span> nie ma,</span>
+                <span>i o to chodzi.</span>
               </p>
             </div>
 
@@ -272,7 +293,7 @@ export default function App() {
         >
           <div className="arkusz__siatka">
             <header className="arkusz__naglowek">
-              <h2 id="margines-tytul">Margines</h2>
+              <h2 id="margines-tytul"><span className="litera">M</span>argines</h2>
             </header>
 
             <div className="arkusz__tresc">
@@ -306,7 +327,7 @@ export default function App() {
         >
           <div className="arkusz__siatka">
             <header className="arkusz__naglowek">
-              <h2 id="proba-tytul">Próba</h2>
+              <h2 id="proba-tytul"><span className="litera">P</span>róba</h2>
             </header>
 
             <div className="arkusz__tresc">
@@ -328,7 +349,7 @@ export default function App() {
         >
           <div className="arkusz__siatka">
             <header className="arkusz__naglowek">
-              <h2 id="maszyna-tytul">Maszyna</h2>
+              <h2 id="maszyna-tytul"><span className="litera">M</span>aszyna</h2>
             </header>
 
             <div className="arkusz__tresc">
@@ -346,7 +367,7 @@ export default function App() {
         <section id="kontakt" className="cta" aria-labelledby="cta-title">
           <div className="cta__siatka">
             <div className="cta__blok">
-              <h2 id="cta-title">Jeśli chcesz pogadać</h2>
+              <h2 id="cta-title"><span className="litera">J</span>eśli chcesz pogadać</h2>
               <p>
                 Nie sprzedaję usług, nie szukam klientów, nie mam oferty. Jeśli widzisz
                 w tym coś dla siebie albo masz coś do powiedzenia, <span className="akcent">napisz</span>. Odpowiem,

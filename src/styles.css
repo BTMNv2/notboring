@@ -194,6 +194,10 @@ html.lenis body {
   font-style: italic;
 }
 
+.litera {
+  color: var(--pomarancz-duzy);
+}
+
 .akcent {
   color: var(--pomarancz);
   font-style: italic;
@@ -279,6 +283,14 @@ main {
 .arkusz--margines,
 .arkusz--maszyna {
   background: var(--papier-ciemny);
+}
+
+/* Sekcja „Margines" ma naprawdę margines: treść odsunięta od lewej,
+   a na krawędzi cienka linia, jak w korekcie. */
+.arkusz--margines .arkusz__tresc {
+  margin-left: calc(100% / 6);
+  border-left: 1px solid var(--linia);
+  padding-left: clamp(1rem, 2vw, 1.75rem);
 }
 
 /* Ekrany gęste: wąska miara, mniej powietrza niż w ciężkich. */
@@ -595,47 +607,63 @@ h2 {
   background: var(--bg-paper);
 }
 
-/* ---- Scroll hint (hero, bez zmian) ---- */
-.scroll-hint {
+/* ---- „dalej" — działający link + abstrakcyjna linia w dół ---- */
+.dalej {
   position: absolute;
-  bottom: 1.75rem;
+  bottom: 1.5rem;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.6rem;
-  font-size: 0.65rem;
-  letter-spacing: 0.1em;
+  gap: 0.5rem;
   color: var(--ink-dim);
-  pointer-events: none;
+  text-decoration: none;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  transition: color 0.2s ease, opacity 0.2s ease;
+  opacity: 0.75;
 }
 
-.lead--small {
-  font-size: 0.95rem;
-  color: var(--ink-dim);
-  max-width: 40ch;
+.dalej:hover,
+.dalej:focus-visible {
+  color: var(--ink);
+  opacity: 1;
 }
 
-.scroll-hint__bar {
-  width: 1px;
-  height: 36px;
-  background: linear-gradient(to bottom, var(--orange), transparent);
-  transform-origin: top;
+.dalej__slowo {
+  display: block;
 }
 
-.scroll-hint__bar--idle {
-  animation: hint 2s ease-in-out infinite;
+/* Linia ucieka w dół, skręca i gubi się przy dolnej krawędzi hero —
+   prowadzi wzrok do następnej sekcji, zamiast kończyć się kreską. */
+.dalej__linia {
+  width: 64px;
+  height: clamp(120px, 22svh, 200px);
+  color: currentColor;
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
 }
 
-@keyframes hint {
-  0%,
-  100% {
-    opacity: 0.25;
+.dalej__sciezka {
+  animation: dalej-plyn 3.2s linear infinite;
+}
+
+@keyframes dalej-plyn {
+  from {
+    stroke-dashoffset: 0;
   }
-  50% {
-    opacity: 1;
+  to {
+    stroke-dashoffset: -24;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dalej__sciezka {
+    animation: none;
+  }
+}
+
 }
 
 /* ---- DESKTOP: kolumna treści + lewy margines ---- */
@@ -810,10 +838,6 @@ h2 {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .scroll-hint__bar--idle {
-    animation: none;
-  }
-
   .spis,
   .spis__link,
   .spis__link::before,
@@ -1132,5 +1156,76 @@ h2 {
   .hero h1 {
     transform: none;
     transition: none;
+  }
+}
+
+
+/* ============================================================
+   TUNEL — tekst ułożony jak korytarz: każda linia mniejsza,
+   bardziej odsunięta i bledsza, więc zdanie cofa się w głąb.
+   ============================================================ */
+.tunel__napis {
+  display: grid;
+  gap: 0.15em;
+  margin-top: 0.4rem;
+  max-width: 34ch;
+}
+
+.tunel__napis span {
+  display: block;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.tunel__napis > span:nth-child(1) {
+  font-size: clamp(1.5rem, 2.4vw, 1.9rem);
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.tunel__napis > span:nth-child(2) {
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+  letter-spacing: 0.02em;
+  margin-left: 1.1rem;
+  opacity: 0.85;
+}
+
+.tunel__napis > span:nth-child(3) {
+  font-size: clamp(1.05rem, 1.7vw, 1.3rem);
+  letter-spacing: 0.06em;
+  margin-left: 2.2rem;
+  opacity: 0.7;
+}
+
+.tunel__napis > span:nth-child(4) {
+  font-size: clamp(0.9rem, 1.4vw, 1.05rem);
+  letter-spacing: 0.1em;
+  margin-left: 3.3rem;
+  opacity: 0.55;
+}
+
+.tunel__napis > span:nth-child(5) {
+  font-size: clamp(0.85rem, 1.25vw, 0.95rem);
+  letter-spacing: 0.14em;
+  margin-left: 4.4rem;
+  opacity: 0.5;
+}
+
+.tunel__napis > span:nth-child(6) {
+  font-size: clamp(0.82rem, 1.1vw, 0.86rem);
+  letter-spacing: 0.18em;
+  margin-left: 5.5rem;
+  opacity: 0.45;
+}
+
+@media (max-width: 900px) {
+  .arkusz--margines .arkusz__tresc {
+    margin-left: 1rem;
+  }
+  .tunel__napis > span:nth-child(4),
+  .tunel__napis > span:nth-child(5),
+  .tunel__napis > span:nth-child(6) {
+    margin-left: 1.6rem;
+    opacity: 0.6;
   }
 }
