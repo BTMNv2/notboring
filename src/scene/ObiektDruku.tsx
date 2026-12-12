@@ -18,10 +18,9 @@ import * as THREE from 'three'
 export function ObiektDruku({ spokoj }: { spokoj: number }) {
   const grupa = useRef<THREE.Group>(null)
 
-  useFrame((state, delta) => {
+  useFrame((_state, delta) => {
     const g = grupa.current
     if (!g) return
-    const t = state.clock.elapsedTime
 
     // Spokój od scrolla: im dalej w stronę, tym szpula zwalnia
     g.userData.spokoj = THREE.MathUtils.damp(g.userData.spokoj ?? 0, spokoj, 2, delta)
