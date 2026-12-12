@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import './styles.css'
 import { Scene } from './scene/Scene'
 import { Tunel } from './components/Tunel'
@@ -24,6 +24,29 @@ export default function App() {
   const hasWebGL = useSupportsWebGL()
 
   const showScene = hasWebGL && !reducedMotion
+  const heroRef = useRef<HTMLElement>(null)
+
+  // Nachylenie nagłówka za kursorem — delikatne, 3D.
+  useEffect(() => {
+    const el = heroRef.current
+    if (!el || reducedMotion) return
+    let raf = 0
+    const onMove = (e: PointerEvent) => {
+      if (raf) return
+      raf = requestAnimationFrame(() => {
+        raf = 0
+        const x = (e.clientX / window.innerWidth) * 2 - 1
+        const y = (e.clientY / window.innerHeight) * 2 - 1
+        el.style.setProperty('--tilt-x', x.toFixed(3))
+        el.style.setProperty('--tilt-y', y.toFixed(4))
+      })
+    }
+    window.addEventListener('pointermove', onMove, { passive: true })
+    return () => {
+      window.removeEventListener('pointermove', onMove)
+      if (raf) cancelAnimationFrame(raf)
+    }
+  }, [reducedMotion])
 
   useLenis(!reducedMotion)
 
@@ -94,8 +117,16 @@ export default function App() {
       </nav>
 
       <main className="layer">
-        <section className="hero" aria-labelledby="hero-title">
-          <div className="hero__content">
+        <section className="hero" aria-labelledby="hero-title" ref={heroRef}>
+          <div className="hero__warstwa">
+            {/* Slime za tekstem — organiczne, półprzezroczyste plamy */}
+            <div className="hero__slime" aria-hidden>
+              <span className="slime slime--1" />
+              <span className="slime slime--2" />
+              <span className="slime slime--3" />
+            </div>
+
+            <div className="hero__content">
             <h1 id="hero-title">
               Nie zamierzam cię nudzić
             </h1>
@@ -107,6 +138,13 @@ export default function App() {
             <p className="lead lead--small">
               Ta strona niczego nie sprzedaje. Jest tu, żeby to powiedzieć.
             </p>
+            </div>
+
+            {/* Druga warstwa slimów — PRZED tekstem, żeby plamy muskały litery */}
+            <div className="hero__slime hero__slime--przod" aria-hidden>
+              <span className="slime slime--4" />
+              <span className="slime slime--5" />
+            </div>
           </div>
 
           <div className="scroll-hint" aria-hidden>

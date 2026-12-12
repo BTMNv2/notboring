@@ -125,7 +125,19 @@ html.lenis body {
   max-width: 14ch;
   text-wrap: balance;
   color: var(--ink);
-  text-shadow: var(--shadow-text);
+  /* Efekt 3D: litera odkleja się od papieru cieniem „w głąb",
+     a cały tytuł delikatnie obraca się za kursorem. */
+  transform: perspective(1100px)
+    rotateX(calc(var(--tilt-y, 0) * -3.2deg))
+    rotateY(calc(var(--tilt-x, 0) * 3.2deg));
+  transform-style: preserve-3d;
+  transition: transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
+  text-shadow:
+    0 1px 0 rgba(26, 26, 26, 0.16),
+    0 2px 0 rgba(26, 26, 26, 0.11),
+    0 3px 0 rgba(26, 26, 26, 0.07),
+    0 5px 0 rgba(26, 26, 26, 0.04),
+    0 14px 28px rgba(26, 26, 26, 0.13);
 }
 
 .hero h1 .accent {
@@ -759,18 +771,6 @@ h2 {
   }
 }
 
-/* ============================================================
-   AKCENT W HERO — jeden, spójny z resztą arkusza.
-   3 px to ta sama grubość co zakładka aktywnego spisu treści.
-   ============================================================ */
-.hero h1::after {
-  content: '';
-  display: block;
-  width: 56px;
-  height: 3px;
-  margin: 1.5rem auto 0;
-  background: var(--orange);
-}
 
 /* ============================================================
    AKTA — podstrona z pełnym case study (/akta/)
@@ -923,5 +923,151 @@ h2 {
   .akta {
     padding-left: var(--pad-x, 1.25rem);
     padding-right: var(--pad-x, 1.25rem);
+  }
+}
+
+
+/* ============================================================
+   HERO — JEDNA WARSTWA: slime i tekst w tym samym stosie.
+   Plamy leżą pod tekstem i nad nim (multiply), więc litera i plama
+   są w jednej przestrzeni, a nie „tekst na tle".
+   ============================================================ */
+.hero__warstwa {
+  position: relative;
+  width: 100%;
+  /* Warstwa ma własną wysokość, żeby slime miały gdzie pływać —
+     inaczej siedzą tylko w prostokącie tekstu. */
+  min-height: min(72svh, 680px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+}
+
+.hero__slime {
+  position: absolute;
+  inset: -10% -6%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero__slime--przod {
+  z-index: 3;
+  mix-blend-mode: multiply;
+  opacity: 0.7;
+}
+
+.slime {
+  position: absolute;
+  display: block;
+  filter: blur(22px);
+  will-change: border-radius, transform, opacity;
+  animation:
+    slime-ksztalt 14s ease-in-out infinite,
+    slime-plyw 22s ease-in-out infinite,
+    slime-tlen 9s ease-in-out infinite;
+}
+
+.slime--1 {
+  width: 42vmin;
+  height: 42vmin;
+  top: 6%;
+  left: 4%;
+  background: radial-gradient(circle at 38% 34%, rgba(26, 26, 26, 0.26), rgba(26, 26, 26, 0) 72%);
+  animation-duration: 15s, 24s, 11s;
+  animation-delay: -2s, -5s, -1s;
+}
+
+.slime--2 {
+  width: 34vmin;
+  height: 34vmin;
+  bottom: 4%;
+  right: 6%;
+  background: radial-gradient(circle at 60% 40%, rgba(255, 87, 34, 0.3), rgba(255, 87, 34, 0) 74%);
+  animation-duration: 18s, 27s, 9s;
+  animation-delay: -6s, -11s, -3s;
+}
+
+.slime--3 {
+  width: 26vmin;
+  height: 26vmin;
+  top: 18%;
+  right: 20%;
+  background: radial-gradient(circle at 45% 50%, rgba(26, 26, 26, 0.18), rgba(26, 26, 26, 0) 72%);
+  animation-duration: 12s, 19s, 13s;
+  animation-delay: -9s, -2s, -7s;
+}
+
+.slime--4 {
+  width: 20vmin;
+  height: 20vmin;
+  top: 52%;
+  left: 16%;
+  background: radial-gradient(circle at 50% 40%, rgba(255, 87, 34, 0.34), rgba(255, 87, 34, 0) 72%);
+  animation-duration: 16s, 21s, 8s;
+  animation-delay: -4s, -8s, -2s;
+}
+
+.slime--5 {
+  width: 15vmin;
+  height: 15vmin;
+  top: 12%;
+  right: 34%;
+  background: radial-gradient(circle at 40% 60%, rgba(26, 26, 26, 0.22), rgba(26, 26, 26, 0) 74%);
+  animation-duration: 11s, 17s, 7s;
+  animation-delay: -7s, -3s, -5s;
+}
+
+/* Kształt zmienia się jak slime: osiem punktów kontrolnych border-radius. */
+@keyframes slime-ksztalt {
+  0%,
+  100% {
+    border-radius: 58% 42% 46% 54% / 52% 57% 43% 48%;
+  }
+  25% {
+    border-radius: 42% 58% 62% 38% / 61% 39% 61% 39%;
+  }
+  50% {
+    border-radius: 64% 36% 38% 62% / 43% 55% 45% 57%;
+  }
+  75% {
+    border-radius: 38% 62% 54% 46% / 58% 42% 58% 42%;
+  }
+}
+
+@keyframes slime-plyw {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(3%, -2.5%, 0) scale(1.07);
+  }
+  66% {
+    transform: translate3d(-2.5%, 2%, 0) scale(0.95);
+  }
+}
+
+/* „Znikanie" — plamy raz są wyraźniejsze, raz prawie nie ma. */
+@keyframes slime-tlen {
+  0%,
+  100% {
+    opacity: 0.62;
+  }
+  50% {
+    opacity: 0.2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slime {
+    animation: none;
+    opacity: 0.4;
+    border-radius: 58% 42% 46% 54% / 52% 57% 43% 48%;
+  }
+  .hero h1 {
+    transform: none;
+    transition: none;
   }
 }
