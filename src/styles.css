@@ -125,7 +125,6 @@ html.lenis body {
   max-width: 14ch;
   text-wrap: balance;
   color: var(--ink);
-  text-shadow: var(--shadow-text);
 }
 
 .hero h1 .accent {
@@ -139,24 +138,10 @@ html.lenis body {
   line-height: 1.6;
   color: var(--ink-soft);
   text-wrap: pretty;
-  text-shadow: var(--shadow-text);
 }
 
 /* Na telefonie — mocniejsza osłona tekstu przed sceną 3 D */
 @media (max-width: 640px) {
-  .hero__content {
-    background: rgba(250, 248, 245, 0.94);
-    backdrop-filter: blur(3px);
-    -webkit-backdrop-filter: blur(3px);
-    border-radius: 0.75rem;
-  }
-
-  .lead {
-    text-shadow:
-      0 1px 3px rgba(250, 248, 245, 1),
-      0 2px 12px rgba(250, 248, 245, 0.98),
-      0 0 28px rgba(250, 248, 245, 0.9);
-  }
 }
 
 /* ---- SIATKA ARKUSZA ---- */

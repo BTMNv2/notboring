@@ -174,9 +174,24 @@ export default function App() {
                 Odpowiedz jednym zdaniem, co to jest i dla kogo. Jeśli nie umiesz
                 — nie masz produktu, masz pomysł w głowie.
               </p>
+
               <p>
-                Zostaw slajd o synergii. On nikogo nie przekonał, nawet autora.
+                Zostaw w spokoju slajd numer czternaście. Synergia, omnichannel,
+                holistyczne podejście do ekosystemu doświadczeń, big idea, insight,
+                storytelling, purpose, customer journey. Każde z tych słów da się
+                zastąpić zwykłym zdaniem, które ktoś zrozumie za pierwszym razem.
+                Slajd nie dlatego nie przekonywał, że był brzydki — nie przekonywał,
+                bo po przeczytaniu go do końca nikt nie wiedział, co zrobić w poniedziałek.
               </p>
+
+              <p>
+                AI jest narzędziem, nie dyrektorem kreatywnym. Większość ludzi
+                w marketingu, których znam, pyta model, co ma zrobić — i potem to
+                robi. Ja pytam go o wykonanie rzeczy, które sam wymyśliłem.
+                Model napisze szybciej, ale nie wie, co chce powiedzieć twoja firma,
+                ani komu. Wizję ma mieć człowiek; AI ma mu tylko skrócić drogę do niej.
+              </p>
+
               <p>Pisz tak, jakbyś tego sam kupił.</p>
             </div>
           </div>

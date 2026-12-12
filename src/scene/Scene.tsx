@@ -1,8 +1,7 @@
-import { useMemo, useEffect, useRef, Suspense } from 'react'
+import { useEffect, useRef, Suspense } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import { ObiektDruku } from './ObiektDruku'
-import { utworzPotok } from './potok'
 import { HdrOtoczenie } from './HdrOtoczenie'
 
 /**
@@ -14,20 +13,6 @@ import { HdrOtoczenie } from './HdrOtoczenie'
  * Obiekt pozycjonujemy na prawo od centrum — po lewej siedzi typografia.
  */
 
-function Potok() {
-  const { gl, scene, camera, size } = useThree()
-  const potok = useMemo(
-    () => utworzPotok(gl, scene, camera, { bloom: 0.55, vignette: 0.5, grain: 0.05 }),
-    [gl, scene, camera]
-  )
-  useEffect(() => {
-    potok.zmienRozmiar(size.width, size.height)
-  }, [potok, size.width, size.height])
-  useFrame((state) => {
-    potok.renderuj(state.clock.elapsedTime)
-  }, 1)
-  return null
-}
 
 function Swiatlo() {
   const klucz = useRef<THREE.DirectionalLight>(null)
@@ -121,7 +106,7 @@ export function Scene({ postep }: { postep: number }) {
         camera={{ position: [0, 0.15, 4.5], fov: 38, near: 0.1, far: 40 }}
         gl={{
           antialias: true,
-          alpha: false,
+          alpha: true,
           powerPreference: 'high-performance',
           toneMapping: THREE.ACESFilmicToneMapping,
           outputColorSpace: THREE.SRGBColorSpace,
@@ -129,11 +114,9 @@ export function Scene({ postep }: { postep: number }) {
         style={{ background: '#faf8f5' }}
         shadows
       >
-        <color attach="background" args={['#faf8f5']} />
         <Suspense fallback={null}>
           <HdrOtoczenie intensywnosc={1.15} />
         </Suspense>
-        <Potok />
         <Kamera kursor={kursor} />
         <Swiatlo />
         {/* Szpula drukarska na prawo od środka — po lewej typografia */}
