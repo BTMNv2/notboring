@@ -93,7 +93,8 @@ html.lenis body {
   padding-bottom: 7rem;
   gap: 1.25rem;
   overflow: hidden;
-  background: transparent;
+  /* Papier jest tłem SAMEJ sekcji — nie prześwituje z warstwy pod spodem. */
+  background: var(--bg-paper);
 }
 
 .hero__content {
@@ -125,9 +126,22 @@ html.lenis body {
   max-width: 14ch;
   text-wrap: balance;
   color: var(--ink);
+  /* 3D na literach: twarde warstwy cienia w głąb + obrót za kursorem. */
+  transform: perspective(1000px)
+    rotateX(calc(var(--tilt-y, 0) * -4deg))
+    rotateY(calc(var(--tilt-x, 0) * 4deg));
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+  text-shadow:
+    0 1px 0 rgba(26, 26, 26, 0.2),
+    0 2px 0 rgba(26, 26, 26, 0.16),
+    0 3px 0 rgba(26, 26, 26, 0.12),
+    0 4px 0 rgba(26, 26, 26, 0.09),
+    0 5px 0 rgba(26, 26, 26, 0.06),
+    0 18px 32px rgba(26, 26, 26, 0.16);
 }
 
-.hero h1 .accent {
+.akcent {
   color: var(--orange);
   font-style: italic;
 }
@@ -159,7 +173,7 @@ main {
   position: relative;
   background: var(--bg-paper);
   border-top: 1px solid var(--line);
-  padding-block: clamp(3.25rem, 8vw, 5.5rem);
+  padding-block: clamp(4.5rem, 11vw, 8rem);
   /* Żeby linia cięcia była widoczna po skoku do kotwicy. */
   scroll-margin-top: 1.5rem;
 }

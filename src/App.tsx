@@ -1,8 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import './styles.css'
-import { Scene } from './scene/Scene'
 import { Tunel } from './components/Tunel'
-import { useScrollProgress, usePrefersReducedMotion, useSupportsWebGL } from './lib/hooks'
+import { useScrollProgress, usePrefersReducedMotion } from './lib/hooks'
 import { useLenis } from './lib/useLenis'
 
 /**
@@ -21,9 +20,28 @@ const SPIS = [
 export default function App() {
   const progress = useScrollProgress()
   const reducedMotion = usePrefersReducedMotion()
-  const hasWebGL = useSupportsWebGL()
+  const heroRef = useRef<HTMLElement>(null)
 
-  const showScene = hasWebGL && !reducedMotion
+  // Delikatny obrót nagłówka za kursorem — 3D na literach.
+  useEffect(() => {
+    const el = heroRef.current
+    if (!el || reducedMotion) return
+    let raf = 0
+    const onMove = (e: PointerEvent) => {
+      if (raf) return
+      raf = requestAnimationFrame(() => {
+        raf = 0
+        el.style.setProperty('--tilt-x', ((e.clientX / window.innerWidth) * 2 - 1).toFixed(3))
+        el.style.setProperty('--tilt-y', ((e.clientY / window.innerHeight) * 2 - 1).toFixed(3))
+      })
+    }
+    window.addEventListener('pointermove', onMove, { passive: true })
+    return () => {
+      window.removeEventListener('pointermove', onMove)
+      if (raf) cancelAnimationFrame(raf)
+    }
+  }, [reducedMotion])
+
 
   useLenis(!reducedMotion)
 
@@ -71,8 +89,6 @@ export default function App() {
 
   return (
     <>
-      {showScene ? <Scene postep={progress} /> : <div className="scena-zapasowa" aria-hidden />}
-
       <a className="skip-link" href="#teza">
         Przejdź do treści
       </a>
@@ -94,7 +110,7 @@ export default function App() {
       </nav>
 
       <main className="layer">
-        <section className="hero" aria-labelledby="hero-title">
+        <section className="hero" aria-labelledby="hero-title" ref={heroRef}>
           <div className="hero__warstwa">
             {/* Slime za tekstem — organiczne, półprzezroczyste plamy */}
             <div className="hero__slime" aria-hidden>
@@ -107,7 +123,7 @@ export default function App() {
 
             <div className="hero__content">
             <h1 id="hero-title">
-              Nie zamierzam cię nudzić
+              Nie <span className="akcent">zamierzam</span> cię nudzić
             </h1>
             <p className="lead">
               Po dwudziestu latach w marketingu mam jedną tezę: jeśli twoja
@@ -141,7 +157,7 @@ export default function App() {
               <p>
                 Przez dwadzieścia lat oglądałem ten sam slajd: logo w lewym rogu,
                 czcionka bezpieczna, zdanie, które nic nie mówi. W branży nazywa
-                się to profesjonalizmem. Ja nazywam to ostrożnością doprowadzoną
+                się to profesjonalizmem. Ja nazywam to <span className="akcent">ostrożnością</span> doprowadzoną
                 do nieobecności.
               </p>
               <p>
@@ -185,7 +201,7 @@ export default function App() {
               </p>
 
               <p>
-                AI jest narzędziem, nie dyrektorem kreatywnym. Większość ludzi
+                <span className="akcent">AI</span> jest narzędziem, nie dyrektorem kreatywnym. Większość ludzi
                 w marketingu, których znam, pyta model, co ma zrobić — i potem to
                 robi. Ja pytam go o wykonanie rzeczy, które sam wymyśliłem.
                 Model napisze szybciej, ale nie wie, co chce powiedzieć twoja firma,
@@ -214,7 +230,7 @@ export default function App() {
                 branżową. Dwa razy.
               </p>
               <p>
-                Rok później konkurencja zrobiła to samo — ten sam układ, inne
+                Rok później konkurencja zrobiła to samo — ten sam układ, <span className="akcent">inne</span>
                 zdjęcie — i zgarnęła nagrodę w tym samym konkursie. Przez dwa lata
                 branża klaskała temu samemu plakatowi.
               </p>
@@ -239,7 +255,7 @@ export default function App() {
               <h2 id="tunel-tytul">Tunel</h2>
               <p>
                 Korytarz cudzych kampanii. Każda chce, żebyś się zatrzymał.
-                Przewiń do końca — tam nic nie ma, i o to chodzi.
+                Przewiń do końca — tam <span className="akcent">nic</span> nie ma, i o to chodzi.
               </p>
             </div>
 
@@ -261,7 +277,7 @@ export default function App() {
 
             <div className="arkusz__tresc">
               <p>
-                Notatki, które nie zmieściły się w manifeście. Jedna na tydzień,
+                Notatki, które nie zmieściły się w <span className="akcent">manifeście</span>. Jedna na tydzień,
                 czasem rzadziej.
               </p>
 
@@ -295,7 +311,7 @@ export default function App() {
 
             <div className="arkusz__tresc">
               <p>
-                Test na oko, nie na wiedzę. Dwie reklamy, jedna wybrana. Sprawdź,
+                Test na <span className="akcent">oko</span>, nie na wiedzę. Dwie reklamy, jedna wybrana. Sprawdź,
                 czy widzisz różnicę, kiedy jej nie ma.
               </p>
               <button type="button" className="akcja">
@@ -317,7 +333,7 @@ export default function App() {
 
             <div className="arkusz__tresc">
               <p>
-                Małe maszyny do psucia schematów. Ułóż nagłówek, który nie brzmi
+                Małe maszyny do psucia <span className="akcent">schematów</span>. Ułóż nagłówek, który nie brzmi
                 jak nagłówek.
               </p>
               <button type="button" className="akcja">
@@ -333,7 +349,7 @@ export default function App() {
               <h2 id="cta-title">Jeśli chcesz pogadać</h2>
               <p>
                 Nie sprzedaję usług, nie szukam klientów, nie mam oferty. Jeśli widzisz
-                w tym coś dla siebie albo masz coś do powiedzenia, napisz. Odpowiem,
+                w tym coś dla siebie albo masz coś do powiedzenia, <span className="akcent">napisz</span>. Odpowiem,
                 jak będę miał coś do dodania.
               </p>
               <a className="cta__mail" href="mailto:czesc@notboring.pl">
