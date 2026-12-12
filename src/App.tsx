@@ -122,7 +122,7 @@ export default function App() {
             </div>
 
             <div className="hero__content">
-            <h1 id="hero-title">
+            <h1 id="hero-title" data-napis="Nie zamierzam cię nudzić">
               Nie <span className="akcent">zamierzam</span> cię nudzić
             </h1>
             <p className="lead">
