@@ -1,0 +1,12 @@
+/* Laczenie — geometryczny szew na górnej krawędzi sekcji. */
+
+.laczenie {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--laczenie-wysokosc);
+  overflow: visible;
+  pointer-events: none;
+  z-index: 1;
+}

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import './styles.css'
 import { Tunel } from './components/Tunel'
 import { Nitka } from './components/Nitka'
+import { Laczenie } from './components/Laczenie'
 import { usePrefersReducedMotion } from './lib/hooks'
 import { useLenis } from './lib/useLenis'
 
@@ -178,6 +179,7 @@ export default function App() {
           className="arkusz arkusz--reguly arkusz--gesty"
           aria-labelledby="reguly-tytul"
         >
+          <Laczenie ksztalt="stopien" />
           <div className="arkusz__siatka">
             <header className="arkusz__naglowek">
               <h2 id="reguly-tytul">Rzeczy, które po<span className="litera">w</span>tarzam</h2>
@@ -216,6 +218,7 @@ export default function App() {
           className="arkusz arkusz--akta"
           aria-labelledby="akta-tytul"
         >
+          <Laczenie ksztalt="luk" />
           <div className="arkusz__siatka">
             <header className="arkusz__naglowek">
               <h2 id="akta-tytul">Ak<span className="litera">t</span>a</h2>
@@ -248,6 +251,7 @@ export default function App() {
           className="arkusz arkusz--tunel arkusz--ciezki"
           aria-labelledby="tunel-tytul"
         >
+          <Laczenie ksztalt="zab" />
           <div className="arkusz__siatka tunel__siatka">
             <div className="tunel__tekst">
               <h2 id="tunel-tytul">Tu<span className="litera">n</span>el</h2>
@@ -272,6 +276,7 @@ export default function App() {
           className="arkusz arkusz--margines arkusz--gesty"
           aria-labelledby="margines-tytul"
         >
+          <Laczenie ksztalt="zygzak" />
           <div className="arkusz__siatka">
             <header className="arkusz__naglowek">
               <h2 id="margines-tytul">Ma<span className="litera">r</span>gines</h2>
@@ -306,6 +311,7 @@ export default function App() {
           className="arkusz arkusz--proba arkusz--ciezki"
           aria-labelledby="proba-tytul"
         >
+          <Laczenie ksztalt="karb" />
           <div className="arkusz__siatka">
             <header className="arkusz__naglowek">
               <h2 id="proba-tytul">Pr<span className="litera">ó</span>ba</h2>
@@ -328,6 +334,7 @@ export default function App() {
           className="arkusz arkusz--maszyna arkusz--gesty"
           aria-labelledby="maszyna-tytul"
         >
+          <Laczenie ksztalt="luk-wklesly" />
           <div className="arkusz__siatka">
             <header className="arkusz__naglowek">
               <h2 id="maszyna-tytul">Masz<span className="litera">y</span>na</h2>
@@ -346,6 +353,7 @@ export default function App() {
         </section>
 
         <section id="kontakt" className="cta" aria-labelledby="cta-title">
+          <Laczenie ksztalt="szew" />
           <div className="cta__siatka">
             <div className="cta__blok">
               <h2 id="cta-title">Jeśli chcesz po<span className="litera">g</span>adać</h2>
