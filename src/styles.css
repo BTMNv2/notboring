@@ -203,11 +203,15 @@ main {
 }
 
 /* Ciepłe ekrany — rytm arkusza, nie dekoracja. */
-.arkusz--reguly,
 .arkusz--tunel,
 .arkusz--proba,
 .cta {
   background: var(--bg-warm);
+}
+
+/* Sekcja reguł siedzi na głównym kolorze — papierze, nie na kremie. */
+.arkusz--reguly {
+  background: var(--bg-paper);
 }
 
 /* Ekrany gęste: wąska miara, mniej powietrza niż w ciężkich. */
