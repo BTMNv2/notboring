@@ -29,7 +29,7 @@
   --atrament-80: #474646; /* atrament 80% + papier 20% */
   --atrament-60: #6f6e6d; /* atrament 62% + papier 38% */
   --linia: #dfdddb; /* atrament 12% + papier 88% */
-  --papier-ciemny: #eae9e6; /* papier 93% + atrament 7% — o kilka tonów ciemniejszy */
+  --papier-ciemny: #e9e3dd; /* papier z domieszką pomarańczu i atramentu — ciepły, matowy */
   --pomarancz-jasny: #fd8761; /* pomarańcz 70% + papier 30% */
   --pomarancz-blady: #fcb096; /* pomarańcz 45% + papier 55% */
   --pomarancz-ciemny: #ba4520; /* pomarańcz 70% + atrament 30% */
@@ -49,7 +49,7 @@
   --line: var(--linia);
 
   /* Typografia */
-  --ziarno-papieru: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='z'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23z)' opacity='0.1'/%3E%3C/svg%3E");
+  --ziarno-papieru: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='z'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23z)' opacity='0.22'/%3E%3C/svg%3E");
 
   /* Typografia */
   --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -255,10 +255,17 @@ main {
   background-color: var(--bg-paper);
   /* Linia cięcia nie idzie przez całą szerokość: każda sekcja tnie się
      w innym miejscu i na inną długość. Asymetria, nie reguła. */
-  background-image: linear-gradient(var(--linia), var(--linia));
-  background-repeat: no-repeat;
-  background-size: var(--kreska-szer, 58%) 1px;
-  background-position: var(--kreska-x, 0%) 0;
+  background-image:
+    linear-gradient(rgba(26, 26, 26, 0.22), rgba(26, 26, 26, 0.22)),
+    var(--ziarno-papieru);
+  background-repeat: no-repeat, repeat;
+  background-size:
+    var(--kreska-szer, 58%) 2px,
+    160px 160px;
+  background-position:
+    var(--kreska-x, 0%) 0,
+    0 0;
+  background-blend-mode: multiply;
   padding-block: clamp(4.5rem, 11vw, 8rem);
   /* Żeby linia cięcia była widoczna po skoku do kotwicy. */
   scroll-margin-top: 1.5rem;
@@ -1047,7 +1054,7 @@ h2 {
   height: 42vmin;
   top: 6%;
   left: 4%;
-  background: rgba(255, 87, 34, 0.26);
+  background: radial-gradient(circle, rgba(255, 87, 34, 0.24) 0%, rgba(255, 87, 34, 0.16) 55%, rgba(255, 87, 34, 0) 78%);
   animation-duration: 7.5s, 12s, 6.5s;
   animation-delay: -2s, -5s, -1s;
 }
@@ -1057,7 +1064,7 @@ h2 {
   height: 34vmin;
   bottom: 4%;
   right: 6%;
-  background: rgba(253, 135, 97, 0.3);
+  background: radial-gradient(circle, rgba(253, 135, 97, 0.26) 0%, rgba(253, 135, 97, 0.16) 55%, rgba(253, 135, 97, 0) 78%);
   animation-duration: 9s, 13.5s, 5s;
   animation-delay: -6s, -11s, -3s;
 }
@@ -1067,7 +1074,7 @@ h2 {
   height: 26vmin;
   top: 18%;
   right: 20%;
-  background: rgba(186, 69, 32, 0.26);
+  background: radial-gradient(circle, rgba(186, 69, 32, 0.22) 0%, rgba(186, 69, 32, 0.14) 55%, rgba(186, 69, 32, 0) 78%);
   animation-duration: 6s, 9.5s, 7s;
   animation-delay: -9s, -2s, -7s;
 }
@@ -1077,7 +1084,7 @@ h2 {
   height: 20vmin;
   top: 52%;
   left: 16%;
-  background: rgba(252, 176, 150, 0.3);
+  background: radial-gradient(circle, rgba(252, 176, 150, 0.26) 0%, rgba(252, 176, 150, 0.16) 55%, rgba(252, 176, 150, 0) 78%);
   animation-duration: 8s, 10.5s, 5.5s;
   animation-delay: -4s, -8s, -2s;
 }
@@ -1087,7 +1094,7 @@ h2 {
   height: 15vmin;
   top: 12%;
   right: 34%;
-  background: rgba(186, 69, 32, 0.22);
+  background: radial-gradient(circle, rgba(186, 69, 32, 0.2) 0%, rgba(186, 69, 32, 0.12) 55%, rgba(186, 69, 32, 0) 78%);
   animation-duration: 5.5s, 8.5s, 4.5s;
   animation-delay: -7s, -3s, -5s;
 }

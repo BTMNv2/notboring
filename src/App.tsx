@@ -148,7 +148,7 @@ export default function App() {
         >
           <div className="arkusz__siatka">
             <header className="arkusz__naglowek">
-              <h2 id="teza-tytul"><span className="litera">P</span>o co kolejna strona</h2>
+              <h2 id="teza-tytul">Po co <span className="litera">k</span>olejna strona</h2>
             </header>
 
             <div className="arkusz__tresc">
@@ -180,7 +180,7 @@ export default function App() {
         >
           <div className="arkusz__siatka">
             <header className="arkusz__naglowek">
-              <h2 id="reguly-tytul"><span className="litera">R</span>zeczy, które powtarzam</h2>
+              <h2 id="reguly-tytul">Rzeczy, które po<span className="litera">w</span>tarzam</h2>
             </header>
 
             <div className="arkusz__tresc">
@@ -218,7 +218,7 @@ export default function App() {
         >
           <div className="arkusz__siatka">
             <header className="arkusz__naglowek">
-              <h2 id="akta-tytul"><span className="litera">A</span>kta</h2>
+              <h2 id="akta-tytul">Ak<span className="litera">t</span>a</h2>
             </header>
 
             <div className="arkusz__tresc">
@@ -250,7 +250,7 @@ export default function App() {
         >
           <div className="arkusz__siatka tunel__siatka">
             <div className="tunel__tekst">
-              <h2 id="tunel-tytul"><span className="litera">T</span>unel</h2>
+              <h2 id="tunel-tytul">Tu<span className="litera">n</span>el</h2>
               <p className="tunel__napis">
                 <span>Korytarz cudzych kampanii.</span>
                 <span>Każda chce, żebyś się</span>
@@ -274,7 +274,7 @@ export default function App() {
         >
           <div className="arkusz__siatka">
             <header className="arkusz__naglowek">
-              <h2 id="margines-tytul"><span className="litera">M</span>argines</h2>
+              <h2 id="margines-tytul">Ma<span className="litera">r</span>gines</h2>
             </header>
 
             <div className="arkusz__tresc">
@@ -308,7 +308,7 @@ export default function App() {
         >
           <div className="arkusz__siatka">
             <header className="arkusz__naglowek">
-              <h2 id="proba-tytul"><span className="litera">P</span>róba</h2>
+              <h2 id="proba-tytul">Pr<span className="litera">ó</span>ba</h2>
             </header>
 
             <div className="arkusz__tresc">
@@ -330,7 +330,7 @@ export default function App() {
         >
           <div className="arkusz__siatka">
             <header className="arkusz__naglowek">
-              <h2 id="maszyna-tytul"><span className="litera">M</span>aszyna</h2>
+              <h2 id="maszyna-tytul">Masz<span className="litera">y</span>na</h2>
             </header>
 
             <div className="arkusz__tresc">
@@ -348,7 +348,7 @@ export default function App() {
         <section id="kontakt" className="cta" aria-labelledby="cta-title">
           <div className="cta__siatka">
             <div className="cta__blok">
-              <h2 id="cta-title"><span className="litera">J</span>eśli chcesz pogadać</h2>
+              <h2 id="cta-title">Jeśli chcesz po<span className="litera">g</span>adać</h2>
               <p>
                 Nie sprzedaję usług, nie szukam klientów, nie mam oferty. Jeśli widzisz
                 w tym coś dla siebie albo masz coś do powiedzenia, <span className="akcent">napisz</span>. Odpowiem,

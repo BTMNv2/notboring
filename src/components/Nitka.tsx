@@ -43,13 +43,16 @@ export function Nitka() {
     let poz = 0
     let raf = 0
 
+    // Rysujemy nieco PONIŻEJ dolnej krawędzi kadru: dzięki temu przy
+    // przewijaniu w dół nitka wysuwa się z dołu i idzie przed wzrokiem.
     const czytaj = () => {
       const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight)
-      cel = Math.min(1, Math.max(0, window.scrollY / max))
+      const widok = window.scrollY + window.innerHeight * 1.15
+      cel = Math.min(1, Math.max(0, widok / (max + window.innerHeight)))
     }
 
     const petla = () => {
-      poz += (cel - poz) * 0.09
+      poz += (cel - poz) * 0.035
       p.style.strokeDashoffset = `${dlugosc * (1 - poz)}`
       raf = requestAnimationFrame(petla)
     }

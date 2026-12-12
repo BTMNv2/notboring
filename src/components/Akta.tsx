@@ -24,7 +24,7 @@ export function Akta() {
       <article className="akta__tresc">
         <header className="akta__naglowek">
           <p className="akta__sygnatura">Akta</p>
-          <h1><span className="litera">K</span>ampania, która wygrała wszystko</h1>
+          <h1>Kampania, która wygra<span className="litera">ł</span>a wszystko</h1>
           <p className="akta__lead">
             Sprawa z 2019 roku. Dwie nagrody branżowe, dwa tysiące na prawnika,
             trzydzieści spotkań. I jedno zdanie, którego nikt nie przeczytał
