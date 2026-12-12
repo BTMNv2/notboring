@@ -5,23 +5,47 @@
    ============================================================ */
 
 :root {
-  /* Tła */
-  --bg-paper: #faf8f5;
-  --bg-warm: #f3efe9;
+  /* ============================================================
+     ZASADA KOLORU (decyzja autora)
+     Dwa kolory przewodnie: PAPIER i POMARAŃCZ.
+     Dodatki: CIEPŁA BIEL i ATRAMENT.
+     Wszystko inne to mieszanki tych czterech — bez nowych barw.
+     Wyjątki tylko za zgodą autora.
+     ============================================================ */
 
-  /* Tusz / tekst */
-  --ink: #1a1a1a;
-  --ink-soft: #4a4a4a;
-  /* Przygaszony tusz przyciemniony z #7a7670 do #6e6a64: dopiski
-     mają 0.875rem, a przy tej wielkości #7a7670 daje 4.26:1
-     na papierze i 3.94:1 na tle ciepłym — poniżej progu 4.5:1. */
-  --ink-dim: #6e6a64;
+  /* 1. Papier — tło strony */
+  --papier: #faf8f5;
 
-  /* Pomarańcz — jedyny akcent, wyłącznie jako korekta (linia, znacznik) */
-  --orange: #ff5722;
+  /* 2. Pomarańcz — jedyny akcent */
+  --pomarancz: #ff5722;
 
-  /* Linie */
-  --line: #e8e4df;
+  /* 3. Ciepła biel — jaśniejsze powierzchnie */
+  --biel: #fffdf9;
+
+  /* 4. Atrament — tekst i linie */
+  --atrament: #1a1a1a;
+
+  /* --- mieszanki (atrament + papier, pomarańcz + papier/atrament) --- */
+  --atrament-80: #474646; /* atrament 80% + papier 20% */
+  --atrament-60: #6f6e6d; /* atrament 62% + papier 38% */
+  --linia: #dfdddb; /* atrament 12% + papier 88% */
+  --pomarancz-jasny: #fd8761; /* pomarańcz 70% + papier 30% */
+  --pomarancz-blady: #fcb096; /* pomarańcz 45% + papier 55% */
+  --pomarancz-ciemny: #ba4520; /* pomarańcz 70% + atrament 30% */
+  /* Pomarańcz do małego tekstu: żywy #ff5722 ma 2.98:1 na papierze,
+     a mały tekst wymaga 4.5:1. Ten ma 5.2:1 i nadal jest pomarańczem. */
+  --pomarancz-tekst: #c4471c;
+  /* Wariant dla dużych napisów: żywy pomarańcz, ale 3.1:1 (próg dla dużego tekstu). */
+  --pomarancz-duzy: #f9521e;
+
+  /* --- nazwy robocze (kompatybilność z resztą arkusza) --- */
+  --bg-paper: var(--papier);
+  --bg-warm: var(--biel);
+  --ink: var(--atrament);
+  --ink-soft: var(--atrament-80);
+  --ink-dim: var(--atrament-60);
+  --orange: var(--pomarancz);
+  --line: var(--linia);
 
   /* Typografia */
   --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -31,9 +55,6 @@
   --pad-x: clamp(1.25rem, 4vw, 3.5rem);
   --air-lewa: 0px;
   --col-gap: clamp(1rem, 1.8vw, 2rem);
-
-  /* Cień wyłącznie pod tekstem hero (czytelność nad sceną 3D) */
-  --shadow-text: 0 1px 2px rgba(0, 0, 0, 0.6), 0 2px 8px rgba(0, 0, 0, 0.5);
 }
 
 *,
@@ -141,8 +162,21 @@ html.lenis body {
     0 18px 32px rgba(26, 26, 26, 0.16);
 }
 
+.hero h1 .akcent {
+  color: var(--pomarancz-duzy);
+  font-style: italic;
+}
+
 .akcent {
-  color: var(--orange);
+  color: var(--pomarancz);
+  font-style: italic;
+}
+
+/* W akapitach pomarańcz musi być czytelny — ciemniejszy odcień, pogrubiony. */
+p .akcent,
+.akta__tekst .akcent {
+  color: var(--pomarancz-tekst);
+  font-weight: 600;
   font-style: italic;
 }
 
@@ -969,7 +1003,7 @@ h2 {
   height: 34vmin;
   bottom: 4%;
   right: 6%;
-  background: radial-gradient(circle at 60% 40%, rgba(255, 122, 62, 0.42), rgba(255, 122, 62, 0) 76%);
+  background: radial-gradient(circle at 60% 40%, rgba(253, 135, 97, 0.42), rgba(253, 135, 97, 0) 76%);
   animation-duration: 18s, 27s, 9s;
   animation-delay: -6s, -11s, -3s;
 }
@@ -979,7 +1013,7 @@ h2 {
   height: 26vmin;
   top: 18%;
   right: 20%;
-  background: radial-gradient(circle at 45% 50%, rgba(214, 69, 28, 0.38), rgba(214, 69, 28, 0) 74%);
+  background: radial-gradient(circle at 45% 50%, rgba(186, 69, 32, 0.38), rgba(186, 69, 32, 0) 74%);
   animation-duration: 12s, 19s, 13s;
   animation-delay: -9s, -2s, -7s;
 }
@@ -989,7 +1023,7 @@ h2 {
   height: 20vmin;
   top: 52%;
   left: 16%;
-  background: radial-gradient(circle at 50% 40%, rgba(255, 160, 90, 0.44), rgba(255, 160, 90, 0) 76%);
+  background: radial-gradient(circle at 50% 40%, rgba(252, 176, 150, 0.44), rgba(252, 176, 150, 0) 76%);
   animation-duration: 16s, 21s, 8s;
   animation-delay: -4s, -8s, -2s;
 }
@@ -999,7 +1033,7 @@ h2 {
   height: 15vmin;
   top: 12%;
   right: 34%;
-  background: radial-gradient(circle at 40% 60%, rgba(178, 58, 22, 0.38), rgba(178, 58, 22, 0) 76%);
+  background: radial-gradient(circle at 40% 60%, rgba(186, 69, 32, 0.38), rgba(186, 69, 32, 0) 76%);
   animation-duration: 11s, 17s, 7s;
   animation-delay: -7s, -3s, -5s;
 }

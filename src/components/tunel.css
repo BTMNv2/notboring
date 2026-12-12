@@ -5,8 +5,8 @@
   width: 100%;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  background: #faf8f5;
-  border: 1px solid #e8e4df;
+  background: var(--papier);
+  border: 1px solid var(--linia);
 }
 
 .tunel__iframe {
@@ -28,7 +28,7 @@
 .tunel__zapas {
   position: absolute;
   inset: 0;
-  background: #faf8f5;
+  background: var(--papier);
 }
 
 @media (prefers-reduced-motion: reduce) {
