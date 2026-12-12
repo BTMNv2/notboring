@@ -4,7 +4,8 @@ import * as THREE from 'three'
 import { ObiektDruku } from './ObiektDruku'
 import { utworzPotok } from './potok'
 import { HdrOtoczenie } from './HdrOtoczenie'
-import { PoleLineii } from './PoleLineii'
+// TEST: warstwa chaosu wyłączona
+// import { PoleLineii } from './PoleLineii'
 
 /**
  * Scena z SZPULĄ DRUKARSKĄ — jeden obiekt, motyw druku.
@@ -18,7 +19,7 @@ import { PoleLineii } from './PoleLineii'
 function Potok() {
   const { gl, scene, camera, size } = useThree()
   const potok = useMemo(
-    () => utworzPotok(gl, scene, camera, { bloom: 0.55, vignette: 0.5, grain: 0.05 }),
+    () => utworzPotok(gl, scene, camera, { bloom: 0.3, vignette: 0.1, grain: 0.03 }),
     [gl, scene, camera]
   )
   useEffect(() => {
@@ -104,9 +105,7 @@ export function Scene({ postep }: { postep: number }) {
 
   return (
     <>
-      {/* POLE LINII — chaos koloru na górze, cisza na dole.
-          To ono opowiada historię: góra strony to tłum krzyczących,
-          kolorowych reklam (celowo spoza palety), dół to spokój. */}
+      {/* SCENA 3D — szpula drukarska na papierze. Jeden obiekt, spokój. */}
       <div
         aria-hidden
         style={{
@@ -130,7 +129,7 @@ export function Scene({ postep }: { postep: number }) {
         style={{ background: '#faf8f5' }}
         shadows
       >
-        <color attach="background" args={['#faf8f5']} />
+        <color attach="background" args={['#ffffff']} />
         <Suspense fallback={null}>
           <HdrOtoczenie intensywnosc={1.15} />
         </Suspense>
@@ -144,13 +143,6 @@ export function Scene({ postep }: { postep: number }) {
       </Canvas>
       </div>
 
-      {/* POLE LINII na wierzchu sceny 3D — to ono ma być widoczne.
-          Kula jest dyskretnym tłem (opacity 0.92), a chaos linii
-          jest głównym motywem: góra = tłum, dół = cisza.
-          main ma zIndex 10, więc tekst pozostaje na wierzchu. */}
-      <div style={{ position: 'fixed', inset: 0, zIndex: 2, pointerEvents: 'none' }}>
-        <PoleLineii postep={spokoj} />
-      </div>
     </>
   )
 }

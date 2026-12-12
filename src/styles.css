@@ -758,3 +758,170 @@ h2 {
     transform: none;
   }
 }
+
+/* ============================================================
+   AKCENT W HERO — jeden, spójny z resztą arkusza.
+   3 px to ta sama grubość co zakładka aktywnego spisu treści.
+   ============================================================ */
+.hero h1::after {
+  content: '';
+  display: block;
+  width: 56px;
+  height: 3px;
+  margin: 1.5rem auto 0;
+  background: var(--orange);
+}
+
+/* ============================================================
+   AKTA — podstrona z pełnym case study (/akta/)
+   Ten sam arkusz: papier, tusz, pomarańcz jako jedyny akcent.
+   ============================================================ */
+.akta {
+  position: relative;
+  z-index: 10;
+  min-height: 100vh;
+  background: var(--bg-paper);
+  padding: clamp(2rem, 6vw, 4rem) var(--pad-x) clamp(3rem, 8vw, 6rem);
+}
+
+.akta__powrot {
+  max-width: 72ch;
+  margin: 0 auto 2.5rem;
+  font-size: 0.875rem;
+}
+
+.akta__powrot a,
+.akta__stopka a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 1px;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.akta__powrot a:hover,
+.akta__stopka a:hover {
+  color: var(--orange-deep);
+  border-color: var(--orange);
+}
+
+.akta__tresc {
+  max-width: 72ch;
+  margin: 0 auto;
+  display: grid;
+  gap: 1.15rem;
+}
+
+.akta__naglowek {
+  display: grid;
+  gap: 0.9rem;
+  padding-bottom: 1.6rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.akta__sygnatura {
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+  color: var(--ink-dim);
+}
+
+.akta__naglowek h1 {
+  font-size: clamp(2rem, 5.5vw, 3.4rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+.akta__lead {
+  font-size: clamp(1.05rem, 2vw, 1.2rem);
+  line-height: 1.6;
+  color: var(--ink-soft);
+  max-width: 56ch;
+  text-wrap: pretty;
+}
+
+.akta__tekst {
+  display: grid;
+  gap: 1.05rem;
+  font-size: 1.0625rem;
+  line-height: 1.72;
+  color: var(--ink-soft);
+}
+
+.akta__zwrot {
+  margin-top: 0.8rem;
+  font-style: italic;
+  color: var(--ink);
+  padding-left: 1rem;
+  border-left: 2px solid var(--orange);
+}
+
+.akta__cytat {
+  margin: 0;
+  padding: 0 0 0 1.25rem;
+  border-left: 2px solid rgba(255, 87, 34, 0.5);
+  color: var(--ink);
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.akta__koniec {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.akta__dopisek {
+  margin-top: 0.5rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--line-soft);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--ink-dim);
+}
+
+.akta__stopka {
+  max-width: 72ch;
+  margin: 3rem auto 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.875rem;
+  color: var(--ink-dim);
+}
+
+.akta__stopka p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+/* Zajawka na stronie głównej */
+.akta__zajawka {
+  margin-top: 0.4rem;
+}
+
+.akta__zajawka a {
+  display: inline-block;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 2px solid var(--orange);
+  padding-bottom: 2px;
+}
+
+.akta__zajawka a:hover {
+  color: var(--orange-deep);
+}
+
+.akta__zajawka a:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .akta {
+    padding-left: var(--pad-x, 1.25rem);
+    padding-right: var(--pad-x, 1.25rem);
+  }
+}

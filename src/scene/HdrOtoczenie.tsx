@@ -34,8 +34,9 @@ export function HdrOtoczenie({ intensywnosc = 1.0 }: { intensywnosc?: number }) 
     scene.environment = otoczenie.texture
     scene.environmentIntensity = intensywnosc
 
-    // Tło strony zostaje ciemne — nie wstawiamy HDR jako background.
-    scene.background = null
+    // Tło sceny zostaje papierowe — ustawia je <color attach="background">
+    // w Scene.tsx. Wcześniej było tu `scene.background = null`, co przy
+    // `alpha: false` czyściło canvas na czarno i hero robiło się ciemne.
 
     return () => {
       otoczenie.dispose()

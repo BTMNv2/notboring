@@ -22,6 +22,10 @@ export default defineConfig(({ mode }) => {
       rollupOptions: jedenPlik
         ? {}
         : {
+            input: {
+              main: 'index.html',
+              akta: 'akta/index.html',
+            },
             output: {
               manualChunks: {
                 three: ['three'],
