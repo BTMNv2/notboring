@@ -21,3 +21,8 @@ strona.html
 Thumbs.db
 *.log
 *.tsbuildinfo
+
+# HyperFrames — artefakty robocze (kompozycja i vendor zostają w repo)
+video/tunel/.hyperframes/
+video/tunel/renders/
+video/tunel/node_modules/

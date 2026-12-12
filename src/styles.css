@@ -1,7 +1,7 @@
 /* ============================================================
-   notboring.pl — system wizualny
-   Paleta: papier + tusz + pomarańcz (jedyny akcent).
-   Bez fioletu, lawendy, gradientów. Czysty, ciepły, czytelny.
+   notboring.pl — arkusz korekty
+   Papier, tusz, jedna pomarańczowa korekta. Siatka 12 kolumn:
+   lewy margines na dopiski (1–3), treść (4–11).
    ============================================================ */
 
 :root {
@@ -12,27 +12,28 @@
   /* Tusz / tekst */
   --ink: #1a1a1a;
   --ink-soft: #4a4a4a;
-  --ink-dim: #7a7670;
+  /* Przygaszony tusz przyciemniony z #7a7670 do #6e6a64: dopiski
+     mają 0.875rem, a przy tej wielkości #7a7670 daje 4.26:1
+     na papierze i 3.94:1 na tle ciepłym — poniżej progu 4.5:1. */
+  --ink-dim: #6e6a64;
 
-  /* Pomarańcz — jedyny akcent, oszczędnie */
+  /* Pomarańcz — jedyny akcent, wyłącznie jako korekta (linia, znacznik) */
   --orange: #ff5722;
-  --orange-deep: #d4451c;
 
-  /* Obramowania i linie */
+  /* Linie */
   --line: #e8e4df;
-  --line-soft: #ece7e0;
-
-  /* Cienie — ciepłe, delikatne */
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
-  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.07);
-  --shadow-text: 0 1px 2px rgba(0, 0, 0, 0.6), 0 2px 8px rgba(0, 0, 0, 0.5);
 
   /* Typografia */
   --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', monospace;
 
-  --measure: 58ch;
   --gutter: clamp(1.25rem, 5vw, 4rem);
+  --maxw: 1400px;
+  --pad-x: clamp(1.25rem, 4vw, 3.5rem);
+  --air-lewa: 0px;
+  --col-gap: clamp(1rem, 1.8vw, 2rem);
+
+  /* Cień wyłącznie pod tekstem hero (czytelność nad sceną 3D) */
+  --shadow-text: 0 1px 2px rgba(0, 0, 0, 0.6), 0 2px 8px rgba(0, 0, 0, 0.5);
 }
 
 *,
@@ -54,7 +55,8 @@ html {
 body {
   min-height: 100vh;
   overflow-x: hidden;
-  background: transparent;}
+  background: transparent;
+}
 
 /* Ciepłe papierowe tło leży najniżej (z-index -1), scena 3D nad nim (z-index 1). */
 body::before {
@@ -77,7 +79,7 @@ html.lenis body {
   z-index: 10;
 }
 
-/* ---- HERO ---- */
+/* ---- HERO (bez zmian) ---- */
 .hero {
   position: relative;
   min-height: 100svh;
@@ -106,17 +108,6 @@ html.lenis body {
   background: none;
 }
 
-.hero__fallback {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background: radial-gradient(
-      ellipse 80% 60% at 50% 30%,
-      rgba(255, 87, 34, 0.08) 0%,
-      transparent 70%
-    );
-}
-
 /* Zapasowe tło, gdy scena 3D nie może działać */
 .scena-zapasowa {
   position: fixed;
@@ -124,26 +115,6 @@ html.lenis body {
   z-index: 0;
   pointer-events: none;
   background: var(--bg-paper);
-}
-
-/* Panele z papierową podkładką */
-.panel::before {
-  content: '';
-  position: absolute;
-  inset: -0.75rem -1.5rem;
-  z-index: -1;
-  border-radius: 0.75rem;
-  background: rgba(250, 248, 245, 0.92);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  border: 1px solid var(--line-soft);
-  pointer-events: none;
-}
-
-/* CTA i wyłom — bez dodatkowej podkładki */
-.cta,
-.wylom {
-  position: relative;
 }
 
 .hero h1 {
@@ -188,197 +159,360 @@ html.lenis body {
   }
 }
 
-/* ---- SEKCJE ---- */
+/* ---- SIATKA ARKUSZA ---- */
 main {
   display: block;
 }
 
-.panel {
-  min-height: 0;
-  max-width: var(--measure);
-  margin: 0 auto;
-  padding: clamp(4rem, 11vw, 9rem) var(--gutter);
+/*
+ * Każda sekcja poniżej hero jest nieprzezroczysta — inaczej spod spodu
+ * prześwituje canvas 3D, który jest position: fixed.
+ */
+.arkusz,
+.cta {
+  --edge: max(var(--pad-x), calc((100% - var(--maxw)) / 2));
+  position: relative;
+  background: var(--bg-paper);
+  border-top: 1px solid var(--line);
+  padding-block: clamp(3.25rem, 8vw, 5.5rem);
+  /* Żeby linia cięcia była widoczna po skoku do kotwicy. */
+  scroll-margin-top: 1.5rem;
+}
+
+/* Znaczniki spadu: dwa 12px odcinki pod kątem prostym do linii cięcia. */
+.arkusz::before,
+.arkusz::after,
+.cta::before,
+.cta::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 12px;
+  background: var(--line);
+  pointer-events: none;
+}
+
+.arkusz::before,
+.cta::before {
+  left: var(--edge);
+}
+
+.arkusz::after,
+.cta::after {
+  right: var(--edge);
+}
+
+/* Ciepłe ekrany — rytm arkusza, nie dekoracja. */
+.arkusz--reguly,
+.arkusz--tunel,
+.arkusz--proba,
+.cta {
+  background: var(--bg-warm);
+}
+
+/* Ekrany gęste: wąska miara, mniej powietrza niż w ciężkich. */
+.arkusz--gesty {
+  padding-block: clamp(2.5rem, 6vw, 4.25rem);
+}
+
+.arkusz__siatka,
+.cta__siatka {
+  width: 100%;
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: var(--pad-x);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.25rem, 3vw, 1.75rem);
+}
+
+/* ---- TYPOGRAFIA ARKUSZA ---- */
+h2 {
+  font-weight: 700;
+  font-size: clamp(2rem, 4.5vw, 3.4rem);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.arkusz__tresc {
+  font-size: 1.0625rem;
+  line-height: 1.68;
+  max-width: 62ch;
   display: flex;
   flex-direction: column;
   gap: 1.15rem;
 }
 
-.panel h2 {
-  font-weight: 700;
-  font-size: clamp(1.7rem, 4.2vw, 2.9rem);
-  line-height: 1.15;
-  letter-spacing: -0.01em;
-  margin-bottom: 0.25rem;
-  text-wrap: balance;
-  color: var(--ink);
-}
-
-.panel p {
-  font-size: 1.0625rem;
-  line-height: 1.68;
+.arkusz__tresc p {
+  font-size: inherit;
+  line-height: inherit;
   color: var(--ink-soft);
   text-wrap: pretty;
 }
 
-.panel p strong {
+/* Dopisek na marginesie — na wąskich ekranach schodzi pod treść. */
+.marginalia {
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--ink-dim);
+  max-width: 60ch;
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+}
+
+.marginalia p {
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+  text-wrap: pretty;
+}
+
+.marginalia--uwaga {
+  border-top: 2px solid var(--orange);
+}
+
+/* ---- SPIS TREŚCI (pojawia się po hero) ---- */
+.spis {
+  position: fixed;
+  left: 1.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 20;
+  display: none;
+  font-size: 0.75rem;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.spis[data-widoczny='true'] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.spis__lista {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.spis__link {
+  position: relative;
+  display: inline-block;
+  padding-left: 0.75rem;
+  font-size: inherit;
+  line-height: 1.4;
+  color: var(--ink-dim);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.spis__link::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.1em;
+  bottom: 0.1em;
+  width: 3px;
+  background: var(--orange);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.spis__link:hover {
+  color: var(--ink-soft);
+}
+
+.spis__link--aktywny {
   color: var(--ink);
+}
+
+.spis__link--aktywny::before {
+  opacity: 1;
+}
+
+/* ---- SKIP LINK ---- */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 40;
+  padding: 0.7rem 1rem;
+  background: var(--ink);
+  color: var(--bg-paper);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  text-decoration: none;
+  border-radius: 2px;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: none;
+}
+
+/* ---- AKCJA (sam przycisk, nie karta) ---- */
+.akcja {
+  align-self: flex-start;
+  margin-top: 0.85rem;
+  padding: 0.85rem 1.4rem;
+  background: transparent;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.akcja:hover {
+  background: var(--ink);
+  color: var(--bg-paper);
+  transform: translateY(-1px);
+}
+
+/* ---- PANELE OPOWIEŚCI ---- */
+.panel__zwrot {
+  margin-top: 1.75rem;
+  padding-left: 1.25rem;
+  border-left: 2px solid var(--orange);
+  color: var(--ink);
+  font-style: italic;
   font-weight: 600;
 }
 
-/* ---- Elementy opowieści ---- */
-
-.panel__zwrot {
-  margin-top: 1.4rem;
-  font-size: 0.95rem !important;
-  letter-spacing: 0.02em;
-  color: var(--orange)!important;
-  font-style: italic;
-}
-
 .panel__cytat {
-  margin-left: -0.25rem;
-  padding-left: 1.25rem;
-  border-left: 2px solid rgba(255, 87, 34, 0.5);
-  color: var(--ink)!important;
+  padding-left: 1.4rem;
+  border-left: 2px solid var(--line);
+  color: var(--ink);
   font-style: italic;
-  line-height: 1.6 !important;
 }
 
-/* ---- WYŁOM — moment ciszy ---- */
-.wylom {
-  min-height: 100svh;
+/* ---- SPRAWA: długi tekst, długi oddech ---- */
+.arkusz--sprawa .arkusz__tresc {
+  gap: 1.15rem;
+}
+
+/* ---- TUNEL ---- */
+.tunel__siatka {
+  gap: clamp(1.75rem, 4vw, 3rem);
+}
+
+.tunel__tekst {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2rem;
-  padding: var(--gutter);
-  text-align: center;
-  background: var(--bg-warm);
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  gap: 1.15rem;
+  max-width: 34ch;
 }
 
-.wylom__rama {
-  width: clamp(150px, 20vw, 230px);
-  aspect-ratio: 8 / 5;
-  border: 2px solid rgba(255, 87, 34, 0.45);
-  border-radius: 2px;
-  background: transparent;
-  box-shadow:
-    0 0 60px rgba(255, 87, 34, 0.1),
-    inset 0 0 40px rgba(255, 87, 34, 0.06);
-  animation: wylom-oddech 4.5s ease-in-out infinite;
-}
-
-@keyframes wylom-oddech {
-  0%, 100% {
-    opacity: 0.7;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.03);
-  }
-}
-
-.wylom__tytul {
-  font-weight: 700;
-  font-size: clamp(2.2rem, 7vw, 4.5rem);
-  line-height: 1.05;
-  letter-spacing: -0.015em;
-  color: var(--orange);
-  text-wrap: balance;
-}
-
-.wylom__opis {
-  max-width: 40ch;
-  font-size: clamp(0.95rem, 2vw, 1.05rem);
-  line-height: 1.65;
+.tunel__tekst p {
+  font-size: 1.0625rem;
+  line-height: 1.68;
   color: var(--ink-soft);
   text-wrap: pretty;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .wylom__rama {
-    animation: none;
-  }
+/* Montaż wideo — pusty kontener 16/9, wideo wstawia osobny moduł. */
+.tunel__montaz {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--bg-paper);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  overflow: hidden;
 }
 
-@media (max-width: 640px) {
-  .wylom {
-    min-height: 100svh;
-    gap: 1.25rem;
-    padding: 4rem 1.25rem;
-    justify-content: center;
-  }
-
-  .wylom__rama {
-    width: clamp(110px, 34vw, 150px);
-  }
-
-  .wylom__tytul {
-    font-size: clamp(1.9rem, 9vw, 2.6rem);
-  }
-
-  .wylom__opis {
-    font-size: 0.95rem;
-    max-width: 32ch;
-  }
+/* ---- MARGINES: notatki jako wiersze, nie karty ---- */
+.margines__lista {
+  list-style: none;
+  margin-top: 0.85rem;
 }
 
-/* ---- CTA ---- */
-.cta {
-  min-height: 92svh;
-  margin: 0 auto;
-  max-width: var(--measure);
-  padding: clamp(5rem, 12vw, 10rem) var(--gutter) clamp(4rem, 8vw, 7rem);
+.margines__wpis {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 1.5rem;
-  background: var(--bg-warm);
+  gap: 0.3rem;
+  padding-block: 1.5rem;
   border-top: 1px solid var(--line);
 }
 
-.cta h2 {
-  font-weight: 700;
-  font-size: clamp(2rem, 5.5vw, 3.6rem);
-  line-height: 1.08;
-  letter-spacing: -0.015em;
-  color: var(--ink);
+.margines__wpis:last-child {
+  border-bottom: 1px solid var(--line);
 }
 
-.cta p {
+.margines__tytul {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.margines__opis {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+/* ---- KONTAKT ---- */
+.cta {
+  min-height: 72svh;
+  display: flex;
+  align-items: center;
+}
+
+.cta__siatka {
+  flex: 1;
+}
+
+.cta__blok {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  max-width: 62ch;
   font-size: 1.0625rem;
   line-height: 1.68;
+}
+
+.cta__blok h2 {
+  font-size: clamp(2rem, 4.5vw, 3.4rem);
+}
+
+.cta__blok p {
   color: var(--ink-soft);
-  max-width: 46ch;
+  text-wrap: pretty;
 }
 
 .cta__mail {
   align-self: flex-start;
   display: inline-block;
-  margin-top: 0.5rem;
-  padding: 0.85rem 1.6rem;
+  padding: 0.9rem 1.5rem;
   background: var(--orange);
-  color: #faf8f5;
-  font-weight: 600;
-  font-size: 0.95rem;
-  letter-spacing: 0.01em;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.4;
   text-decoration: none;
-  border-radius: 999px;
-  transition: background 0.2s ease, transform 0.2s ease;
+  border-radius: 2px;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
 .cta__mail:hover {
-  background: var(--orange-deep);
+  background: var(--ink);
+  color: var(--bg-paper);
   transform: translateY(-1px);
-}
-
-.cta__mail:focus-visible {
-  outline: 2px solid var(--orange);
-  outline-offset: 3px;
 }
 
 /* ---- FOOTER ---- */
@@ -388,9 +522,10 @@ main {
   font-size: 0.78rem;
   color: var(--ink-dim);
   text-align: center;
+  background: var(--bg-paper);
 }
 
-/* ---- Scroll hint ---- */
+/* ---- Scroll hint (hero, bez zmian) ---- */
 .scroll-hint {
   position: absolute;
   bottom: 1.75rem;
@@ -433,13 +568,162 @@ main {
   }
 }
 
-/* ---- Dostępność ---- */
-@media (prefers-reduced-motion: reduce) {
-  .scroll-hint__bar--idle {
-    animation: none;
+/* ---- DESKTOP: kolumna treści + lewy margines ---- */
+@media (min-width: 1080px) {
+  :root {
+    /* Rezerwa na spis treści tylko wtedy, gdy arkusz zaczyna się zbyt blisko
+       lewej krawędzi okna. Na szerokich ekranach spis stoi poza arkuszem,
+       więc rezerwa znika i siatka wraca do krawędzi. */
+    --air-lewa: max(0px, calc(8rem - max(0px, (100vw - var(--maxw)) / 2)));
   }
-  .cta__mail {
-    transition: none;
+
+  .spis {
+    display: block;
+  }
+
+  .arkusz,
+  .cta {
+    padding-block: clamp(4.5rem, 8vw, 7.5rem);
+  }
+
+  .arkusz--gesty {
+    padding-block: clamp(3rem, 5vw, 4.5rem);
+  }
+
+  .arkusz__siatka,
+  .cta__siatka {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--col-gap);
+    row-gap: clamp(1.5rem, 2.5vw, 2.5rem);
+    padding-inline: var(--air-lewa) var(--pad-x);
+    align-items: start;
+  }
+
+  .arkusz__naglowek {
+    grid-column: 4 / 12;
+    grid-row: 1;
+    align-self: end;
+  }
+
+  .arkusz__tresc {
+    grid-column: 4 / 12;
+    grid-row: 2;
+  }
+
+  .arkusz__dopisek {
+    grid-column: 1 / 4;
+    grid-row: 2;
+    align-self: end;
+  }
+
+  .arkusz__dopisek--gora {
+    grid-row: 1;
+    align-self: start;
+  }
+
+  .marginalia {
+    max-width: 28ch;
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .marginalia--uwaga {
+    border-left: 2px solid var(--orange);
+    padding-left: 0.9rem;
+  }
+
+  /* Ekrany ciężkie: dużo powietrza, tytuł pełną szerokością siatki. */
+  .arkusz--ciezki {
+    display: flex;
+    align-items: center;
+    min-height: 92svh;
+  }
+
+  .arkusz--ciezki .arkusz__siatka {
+    width: 100%;
+  }
+
+  .arkusz--ciezki .arkusz__naglowek {
+    grid-column: 1 / 13;
+  }
+
+  .arkusz--proba {
+    min-height: 78svh;
+  }
+
+  .arkusz--tunel {
+    min-height: 86svh;
+  }
+
+  /* Tunel: tekst po lewej, montaż po prawej, bez wycentrowania. */
+  .tunel__tekst {
+    grid-column: 1 / 6;
+    grid-row: 1;
+    align-self: end;
+    padding-bottom: 0.5rem;
+  }
+
+  .tunel__montaz {
+    grid-column: 6 / 13;
+    grid-row: 1;
+  }
+
+  .cta {
+    min-height: 88svh;
+  }
+
+  .cta__blok {
+    grid-column: 4 / 12;
+    grid-row: 1;
+  }
+
+  .cta__dopisek {
+    grid-column: 1 / 4;
+    grid-row: 1;
+    align-self: end;
+  }
+
+  .margines__wpis {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: baseline;
+  }
+}
+
+/* ---- PONIŻEJ DESKTOPU: margines schodzi pod treść ---- */
+@media (max-width: 1079px) {
+  .spis {
+    display: none;
+  }
+}
+
+@media (max-width: 899px) {
+  .arkusz,
+  .cta {
+    padding-block: clamp(2.75rem, 9vw, 4.25rem);
+  }
+
+  .arkusz__siatka,
+  .cta__siatka {
+    gap: 1.5rem;
+  }
+
+  .arkusz--ciezki {
+    min-height: 0;
+  }
+
+  .cta {
+    min-height: 70svh;
+  }
+
+  .tunel__tekst {
+    max-width: 62ch;
+  }
+
+  .tunel__montaz {
+    margin-top: 0.5rem;
   }
 }
 
@@ -447,8 +731,30 @@ main {
   .hero h1 {
     max-width: 100%;
   }
-  .panel {
-    padding-top: 3.5rem;
-    padding-bottom: 3.5rem;
+}
+
+/* ---- Dostępność ---- */
+:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-hint__bar--idle {
+    animation: none;
+  }
+
+  .spis,
+  .spis__link,
+  .spis__link::before,
+  .akcja,
+  .cta__mail,
+  .skip-link {
+    transition: none;
+  }
+
+  .akcja:hover,
+  .cta__mail:hover {
+    transform: none;
   }
 }

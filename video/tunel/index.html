@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pl" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* Paleta strony: papier + tusz + pomarańcz. */
+      :root {
+        --ground: #faf8f5;
+        --ink: #1a1a1a;
+        --font-display: sans-serif;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--ground);
+      }
+      #root {
+        width: 100%;
+        height: 100%;
+        position: relative;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="12"
+      data-width="1920"
+      data-height="1080"
+    >
+      <!-- Tunel: korytarz paneli, jedyny klip w kompozycji, cała długość 12 s. -->
+      <div
+        id="tunel-korytarz"
+        data-composition-id="gallery-tunnel"
+        data-composition-src="compositions/gallery-tunnel.html"
+        data-layout-allow-overflow
+        data-start="0"
+        data-duration="12"
+        data-track-index="0"
+        data-width="1920"
+        data-height="1080"
+        style="
+          --palette: #f3ece3, #e6ddd1, #1a1a1a, #ff5722, #c9c0b4, #8e857a;
+          --backdrop: #faf8f5;
+          --edgecolor: #1a1a1a;
+          --edgeopacity: 0.3;
+          --speed: 2;
+          --fill: 0.55;
+          --imagemix: 0.5;
+        "
+      ></div>
+    </div>
+    <script>
+      var tl = gsap.timeline({ paused: true });
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
